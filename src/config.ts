@@ -29,9 +29,10 @@ export const siteConfig = {
     google: '' as string, // Google Search Console, HTML tag method
     bing: '' as string, // Bing Webmaster Tools, meta tag method
   },
-  // Visitor counts. Paste the token from Cloudflare Web Analytics (no cookies, so no consent banner).
+  // Visitor counts with Cloudflare Web Analytics (no cookies, so no consent banner).
+  // This is the site token from the page snippet. It is public by design. It is not an API key.
   analytics: {
-    cloudflareToken: '' as string,
+    cloudflareToken: 'aee2615b2b3b47618bdaad8ab96c4a07' as string,
   },
   // IndexNow key. The matching file is public/<key>.txt, and the deploy workflow uses it to tell Bing what changed.
   indexNowKey: '68310b25922a257b6f842a53293b1973',

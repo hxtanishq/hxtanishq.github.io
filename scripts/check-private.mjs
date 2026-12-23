@@ -20,11 +20,16 @@ const text = /\.(md|mdx|astro|ts|js|mjs|json|css|svg|txt|html|xml|yml|yaml|webma
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = (process.argv.includes('--dist') ? walk('dist') : execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { encoding: 'utf8' }).split('\n'))
   .filter((f) => f && text.test(f) && f !== 'package-lock.json' && existsSync(f));
+// Cloudflare API keys and tokens start with cfk_, cfut_, cfat_ or cfoat_. None of them belongs in a public repository.
+const credential = /\bcf(k|ut|at|oat)_[A-Za-z0-9]{20,}/;
 let hits = 0;
 for (const file of files) {
   readFileSync(file, 'utf8').toLowerCase().split('\n').forEach((line, i) => {
     // The line number is reported, never the term, so the output is safe to paste anywhere.
     if (terms.some((t) => line.includes(t))) { hits++; console.error(`check-private: held-back wording at ${file}:${i + 1}`); }
+  });
+  readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+    if (credential.test(line)) { hits++; console.error(`check-private: API credential at ${file}:${i + 1}`); }
   });
 }
 if (hits) { console.error(`check-private: ${hits} problem(s). Stopped.`); process.exit(1); }

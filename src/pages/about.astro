@@ -1,0 +1,30 @@
+---
+/** About: background, roles and tools. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SEO from '../components/SEO.astro';
+import Cta from '../components/Cta.astro';
+import { about, jobs, education } from '../data/profile';
+import { tools } from '../data/home';
+---
+<BaseLayout>
+  <SEO slot="head" title="About" description="Tanishq Gupta is an AI automation engineer and developer in Pune, India, working remotely with teams in North America and Europe." type="profile" />
+  <div class="w page">
+    <div class="page-head">
+      <h1>Automation on top, software underneath.</h1>
+    </div>
+    <div class="sheet narrow prose">
+      {about.map((p) => <p>{p}</p>)}
+      <p><a href="/resume/">See my resume</a></p>
+    </div>
+    <h2 class="sub">Where I've worked</h2>
+    <dl class="facts">
+      {jobs.map((j) => <div><dt>{j.dates}</dt><dd>{j.role}, {j.where}</dd></div>)}
+      <div><dt>{education.dates}</dt><dd>{education.degree}</dd></div>
+    </dl>
+    <h2 class="sub">What I work with</h2>
+    <dl class="facts">
+      {tools.map(([name, list]) => <div><dt>{name}</dt><dd>{list.join(', ')}</dd></div>)}
+    </dl>
+    <Cta />
+  </div>
+</BaseLayout>

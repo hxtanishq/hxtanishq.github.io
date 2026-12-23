@@ -1,36 +1,41 @@
 {
-  "name": "case-theme",
+  "name": "hxtanishq-portfolio",
   "type": "module",
   "version": "1.1.0",
-  "description": "A case-study-first portfolio theme for Astro",
+  "description": "Tanishq Gupta's portfolio. Built on the Case theme for Astro.",
   "keywords": [
     "astro",
-    "theme",
     "portfolio",
-    "case-study",
-    "professional"
+    "automation",
+    "case-study"
   ],
-  "author": "Erland <hello@erland.me>",
+  "author": "Tanishq Gupta",
   "repository": {
     "type": "git",
-    "url": "https://github.com/erlandv/case.git"
+    "url": "https://github.com/hxtanishq/hxtanishq.github.io.git"
   },
-  "homepage": "https://case.erland.me",
+  "homepage": "https://hxtanishq.github.io",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:private": "node scripts/check-private.mjs",
+    "assets": "node scripts/make-assets.mjs",
+    "release": "node scripts/check-private.mjs && npm run build && node scripts/make-assets.mjs && npm run build && node scripts/check-private.mjs --dist"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
     "@astrojs/sitemap": "^3.6.1",
+    "@fontsource-variable/special-gothic": "^5.3.1",
+    "@fontsource/special-gothic-expanded-one": "^5.3.1",
     "astro": "^5.16.7",
     "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.0",
     "typescript": "^5.6.0"
-  }
+  },
+  "private": true
 }

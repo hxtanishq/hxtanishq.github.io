@@ -1,11 +1,11 @@
 {
-  "name": "Professional Portfolio",
-  "short_name": "Portfolio",
-  "description": "Engineering leader specializing in system architecture, technical decision-making, and delivering measurable business impact.",
+  "name": "Tanishq Gupta",
+  "short_name": "Tanishq",
+  "description": "AI automation engineer and developer.",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "display": "browser",
+  "background_color": "#1b36f5",
+  "theme_color": "#1b36f5",
   "icons": [
     {
       "src": "/favicon.svg",

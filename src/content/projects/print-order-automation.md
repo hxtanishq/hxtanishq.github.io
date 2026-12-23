@@ -8,6 +8,10 @@ role: "Led the team that built it"
 tools: ["n8n", "REST APIs", "PostgreSQL"]
 status: "Delivered"
 result: "One order now creates its invoice and job ticket, finds its vendor and is tracked to shipping."
+when: "Nov 2025 to Sep 2026"
+post: "AI Automation Manager"
+problem: "A print order has many steps after it arrives: an invoice, a job ticket, a vendor to assign and shipping to track."
+fix: "I led the team that automated the order path in n8n. If a vendor goes quiet, the right person gets an alert."
 scene: "print"
 order: 2
 ---

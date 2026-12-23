@@ -22,8 +22,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <p class="in">What the problem was, what I did, and what came of it. Client names are left out. More stories will be added as clients clear them.</p>
     </div>
     <div class="cards">
-      {projects.map((p) => (
-        <ProjectCard href={`/projects/${p.id}/`} title={p.data.title} summary={p.data.summary} client={p.data.client} kind={p.data.kind} status={p.data.status} tools={p.data.tools} />
+      {projects.map((p, i) => (
+        <ProjectCard chapter={i + 1} href={`/projects/${p.id}/`} title={p.data.title} summary={p.data.summary} client={p.data.client} kind={p.data.kind} status={p.data.status} tools={p.data.tools} />
       ))}
       {projects.length % 2 === 1 && (
         <a class="card hollow" href={siteConfig.booking}>

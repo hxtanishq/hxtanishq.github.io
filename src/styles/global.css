@@ -78,12 +78,35 @@ button { cursor: pointer; }
 .facts div { border-top: 3px solid #fff; padding-top: 12px; }
 .facts dt { font-size: 15px; color: var(--sky); }
 .facts dd { font-weight: 600; font-size: 18px; margin-top: 2px; }
-.outcome { margin-top: clamp(22px, 3vw, 34px); }
-.outcome .result { margin-top: 0; }
-.outcome.has-scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 22px; align-items: stretch; max-width: 1140px; }
-.outcome.has-scene .result { max-width: none; display: flex; align-items: center; }
-.scene { width: 100%; aspect-ratio: 16/10; display: block; border-radius: 16px; background: var(--deep); }
-@media (max-width: 860px) { .outcome.has-scene { grid-template-columns: minmax(0, 1fr); } .scene { max-width: 520px; } }
+/* A case study told in parts: the scene stays in view and changes as each part of the story arrives. */
+.tale { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); gap: clamp(22px, 3.6vw, 52px); align-items: start; margin-top: clamp(28px, 4.4vw, 56px); }
+.tale.solo { grid-template-columns: minmax(0, 880px); }
+.stage { position: sticky; top: 22px; }
+.stage canvas { width: 100%; aspect-ratio: 16/10; display: block; border-radius: var(--r); background: var(--deep); transition: opacity 0.17s; }
+.cue { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-weight: 650; font-size: 18px; min-height: 34px; }
+.cue b { font-family: var(--head); font-weight: 400; font-size: 15px; background: var(--sun); color: var(--ink); border-radius: 99px; min-width: 34px; height: 34px; display: grid; place-items: center; }
+.cue span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pips { display: flex; gap: 6px; margin-left: auto; flex: none; }
+.pips i { width: 22px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); transition: background 0.3s; }
+.pips i.on { background: var(--sun); }
+.beats { counter-reset: beat; }
+.beat { counter-increment: beat; background: var(--paper); color: var(--ink); border-radius: var(--r); padding: clamp(22px, 3.2vw, 40px); border: 4px solid transparent; transition: border-color 0.3s; scroll-margin-top: 24px; }
+.beats > .beat + .beat { margin-top: clamp(26px, 9vh, 88px); }
+.beat > * + * { margin-top: 1.05em; }
+.beat.on { border-color: var(--sun); }
+.beat h2::before { content: counter(beat); display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 12px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 16px; vertical-align: 0.12em; }
+.onward { margin-top: clamp(30px, 5vw, 60px); max-width: 880px; }
+.pill.ink { background: var(--ink); color: #fff; }
+@media (max-width: 860px) {
+  .tale { grid-template-columns: minmax(0, 1fr); }
+  /* On a phone the scene pins to the top of the screen and the story scrolls beneath it. */
+  .stage { top: 0; z-index: 5; margin-inline: calc(-1 * max(16px, 4vw)); padding: 10px max(16px, 4vw) 8px; background: rgba(27, 54, 245, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .stage canvas, .cue { max-width: 520px; margin-inline: auto; }
+  .cue { margin-top: 8px; font-size: 16px; min-height: 30px; }
+  .cue b { min-width: 30px; height: 30px; }
+  .pips i { width: 14px; }
+}
+@media (max-height: 520px) { .stage { position: static; } }
 .result { background: var(--sun); color: var(--ink); border-radius: 16px; padding: 20px 24px; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.35; margin-top: clamp(22px, 3vw, 34px); max-width: 880px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px; margin-top: clamp(26px, 4vw, 44px); }
 .card { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 2.6vw, 32px); text-decoration: none; transition: transform 0.3s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.25s; }

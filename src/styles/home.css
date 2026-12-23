@@ -102,20 +102,39 @@ h1 { font-size: clamp(2.3rem, 6.1vw, 4.9rem); }
 .found li.bot b { background: var(--ink); color: #fff; }
 .found li span { font-size: 16px; line-height: 1.4; }
 
-/* Work reel */
-.reel-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
-.arrows { display: flex; gap: 10px; }
-.arrows button { width: 54px; height: 54px; border-radius: 50%; border: 2px solid #fff; background: none; display: grid; place-items: center; transition: background 0.25s, color 0.25s; }
-.arrows button:hover { background: #fff; color: var(--ink); }
-.arrows svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.strip { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 30px 18px; padding-inline: max(16px, calc((100vw - 1240px) / 2 + 4vw)); scroll-padding-inline: max(16px, calc((100vw - 1240px) / 2 + 4vw)); scrollbar-color: var(--sun) transparent; }
-.film { flex: 0 0 min(540px, 84vw); scroll-snap-align: start; }
-.film canvas { width: 100%; aspect-ratio: 16/10; display: block; border-radius: var(--r); background: var(--panel, var(--deep)); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
-.film:hover canvas { transform: scale(1.025) rotate(-0.6deg); }
-.film h3 { font-size: clamp(1.3rem, 2.1vw, 1.6rem); margin-top: 20px; }
-.film p { margin-top: 8px; max-width: 35em; }
-.film .more { display: inline-block; margin-top: 8px; padding-block: 8px; font-weight: 650; }
-.allwork { margin-top: 10px; }
+/* The story: a line runs down through the chapters, which sit on alternate sides of it. */
+.story { position: relative; display: grid; gap: clamp(36px, 6vw, 84px); margin-top: clamp(30px, 4.4vw, 56px); }
+.rail { position: absolute; left: 50%; top: 4px; bottom: 4px; width: 4px; margin-left: -2px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); }
+.rail i { position: absolute; inset: 0; border-radius: inherit; background: var(--sun); transform-origin: top; transform: scaleY(var(--p, 1)); }
+.era { position: relative; justify-self: center; display: flex; gap: 2px 12px; flex-wrap: wrap; justify-content: center; background: var(--ink); border-radius: 99px; padding: 9px 20px; font-size: 16px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3); }
+.era span { color: var(--sky); }
+.chap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(60px, 9vw, 130px); align-items: center; }
+.chap:nth-of-type(even) .tell { order: 2; }
+.dot { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--deep); border: 4px solid #8f9df0; transition: background 0.4s, border-color 0.4s, transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.chap.on .dot { background: var(--sun); border-color: var(--sun); transform: scale(1.2); }
+.tell { display: grid; gap: 12px; justify-items: start; }
+.no { font-family: var(--head); font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sun); }
+.chap h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.12; }
+.chap p { font-size: 18px; max-width: 34em; }
+.chap .won { background: var(--sun); color: var(--ink); border-radius: 16px; padding: 13px 18px; font-weight: 650; line-height: 1.35; }
+.chap .more { display: inline-block; padding-block: 8px; font-weight: 650; }
+.chap canvas, .film canvas { width: 100%; aspect-ratio: 16/10; display: block; border-radius: var(--r); background: var(--panel, var(--deep)); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.chap:hover canvas, .film:hover canvas { transform: scale(1.025) rotate(-0.6deg); }
+.chap.end { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: 40px; }
+.chap.end .dot { top: 0; margin-top: 0; }
+/* The line stops at the last dot: a strip of the band's own colour covers what runs past it. */
+.chap.end::before { content: ''; position: absolute; left: 50%; top: 22px; bottom: -6px; width: 14px; margin-left: -7px; background: var(--deep); }
+.chap.end .tell { justify-items: center; order: 0; position: relative; z-index: 1; }
+.chap.end h3 { font-family: var(--head); font-weight: 400; font-size: clamp(2rem, 5vw, 3.4rem); }
+.chap.end .go { justify-content: center; margin-top: 10px; }
+.minis { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.film { background: var(--panel); border-radius: var(--r); padding: 12px 12px 20px; }
+.film canvas { border-radius: 16px; background: var(--deep); }
+.film h3 { font-size: 1.2rem; margin: 16px 8px 0; }
+.film p { margin: 6px 8px 0; font-size: 16.5px; }
+/* With JavaScript and motion allowed, each chapter rises in as it arrives. */
+.story.live .chap, .story.live .minis { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.story.live .seen { opacity: 1; transform: none; }
 
 /* Tools */
 .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; margin-top: 34px; }
@@ -154,6 +173,19 @@ h1 { font-size: clamp(2.3rem, 6.1vw, 4.9rem); }
   }
 }
 @media (max-width: 860px) {
+  /* The story's line moves to the left edge and each chapter stacks: words, then its scene. */
+  .rail { left: 11px; }
+  .era { justify-self: start; }
+  .chap { grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding-left: 38px; }
+  .chap:nth-of-type(even) .tell { order: 0; }
+  .dot { left: 11px; top: 10px; margin-top: 0; }
+  .chap.end { justify-items: start; text-align: left; padding-top: 0; }
+  .chap.end .dot { top: 10px; }
+  .chap.end::before { left: 11px; top: 32px; }
+  .chap.end .tell { justify-items: start; }
+  .chap.end .go { justify-content: flex-start; }
+  .minis { margin-left: 38px; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(76vw, 320px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-color: var(--sun) transparent; }
+  .film { scroll-snap-align: start; }
   /* Keep room for the papers under the text, however tall the text gets. */
   .tally { padding-top: clamp(150px, 24svh, 230px); }
   .tally em { display: none; }

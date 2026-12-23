@@ -8,6 +8,7 @@ It is a fork of [Case](https://github.com/erlandv/case), an MIT-licensed, case-s
 
 - **A new home page that visitors can play with.** Sweep loose papers onto swaying threads, sort messages by hand and then automate it, take a sample voice agent call, approve the work of an agent team, spot the bot, watch project scenes, pick tools and ask questions. It is plain JavaScript and Canvas 2D, with no libraries (`src/scripts/home.js`).
 - **One colour theme on every page**, in place of the theme's light and dark modes (`src/styles/global.css`).
+- **Projects told as a story.** The home page shows the case studies as chapters along a line, in order. Each case study page is a scroll story: its Markdown is split into parts at every heading, and a scene stays in view and changes as each part arrives (`src/scripts/scenes.js`).
 - **Simpler case studies.** Each story is one Markdown file with a short header (`src/content/projects`).
 - **About, Resume and Contact pages**, with a resume PDF printed from the resume page.
 - **Self-hosted fonts**, so no visitor data goes to a font service.

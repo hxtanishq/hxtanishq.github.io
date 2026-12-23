@@ -8,6 +8,10 @@ role: "Built it as the developer"
 tools: ["WordPress", "Elementor", "Gravity Forms", "Setmore", "Cloudflare", "Nexcess", "Google Workspace"]
 status: "In production"
 result: "Live since October 2026. Inquiries arrive through a 12-field intake form, consultations are booked online, and email from the site passes its authentication checks."
+when: "Sep 2026 to present"
+post: "AI Engineer"
+problem: "An attorney in Minnesota needed a new website that explains the practice, takes inquiries properly and lets a client book a paid consultation."
+fix: "I built it in WordPress with a 12-field intake form and Setmore booking, moved it to hosting in the client's name, and blocked the fake inquiries that came after launch."
 scene: "site"
 order: 3
 ---

@@ -2,7 +2,7 @@
 /**
  * Home page. A page visitors can play with: sweep papers onto threads, sort messages by hand
  * and then automate it, take a sample voice agent call, approve an agent team's work,
- * spot the bot, watch the work in motion, pick their tools and ask questions.
+ * spot the bot, follow the projects as a story, pick their tools and ask questions.
  * All text is rendered here. src/scripts/home.js adds the movement.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -10,10 +10,13 @@ import SEO from '../components/SEO.astro';
 import StructuredData from '../components/StructuredData.astro';
 import Navigation from '../components/Navigation.astro';
 import { siteConfig } from '../config';
-import { proof, trays, messages, calls, agents, jobs, bots, films, tools, kb, questions, steps } from '../data/home';
+import { proof, trays, messages, calls, agents, jobs, bots, sideBuilds, tools, kb, questions, steps } from '../data/home';
 import { services } from '../data/services';
+import { getCollection } from 'astro:content';
 import '../styles/home.css';
 
+// The storyline: every case study is a chapter, in order.
+const chapters = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: siteConfig.booking }).replace(/</g, '\\u003c');
 ---
 <BaseLayout home>
@@ -48,24 +51,51 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
   </nav>
 
   <section id="work" class="band">
-    <div class="w reel-top">
-      <h2>Work, in motion</h2>
-      <div class="arrows">
-        <button id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
-        <button id="next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <div class="w">
+      <h2>The story so far</h2>
+      <p class="in">Each project is a chapter. Open one to read its full story.</p>
+      <div class="story" id="story">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        {chapters.map((c, i) => (
+          <>
+            {c.data.when && c.data.when !== chapters[i - 1]?.data.when && (
+              <p class="era"><b>{c.data.when}</b>{c.data.post && <span>{c.data.post}</span>}</p>
+            )}
+            <article class="chap" data-scene={c.data.scene}>
+              <span class="dot" aria-hidden="true"></span>
+              <div class="tell">
+                <p class="no">Chapter {i + 1}</p>
+                <h3>{c.data.title}</h3>
+                <p><b>The problem.</b> {c.data.problem ?? c.data.summary}</p>
+                {c.data.fix && <p><b>The fix.</b> {c.data.fix}</p>}
+                <p class="won">{c.data.result}</p>
+                <a class="more" href={`/projects/${c.id}/`} aria-label={`Read the full story: ${c.data.title}`}>Read the full story &rarr;</a>
+              </div>
+              <canvas aria-hidden="true"></canvas>
+            </article>
+          </>
+        ))}
+        <p class="era"><b>Also built</b><span>Smaller projects</span></p>
+        <div class="minis" tabindex="0" role="region" aria-label="Smaller projects">
+          {sideBuilds.map((f) => (
+            <article class="film" data-scene={f.scene}>
+              <canvas aria-hidden="true"></canvas>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </article>
+          ))}
+        </div>
+        <article class="chap end">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="tell">
+            <p class="no">Next chapter</p>
+            <h3>Yours</h3>
+            <p>Tell me what your team still does by hand, and what it costs you now.</p>
+            <p class="go"><a class="b mag" href={siteConfig.booking}>Book a call</a><a class="b alt" href="/projects/">All projects on one page</a></p>
+          </div>
+        </article>
       </div>
     </div>
-    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Projects">
-      {films.map((f) => (
-        <article class="film" data-scene={f.scene}>
-          <canvas aria-hidden="true"></canvas>
-          <h3>{f.title}</h3>
-          <p>{f.text}</p>
-          {f.href && <a class="more" href={f.href}>Read the case study &rarr;</a>}
-        </article>
-      ))}
-    </div>
-    <p class="w allwork"><a class="b alt" href="/projects/">See the case studies</a></p>
   </section>
 
   <section id="try">

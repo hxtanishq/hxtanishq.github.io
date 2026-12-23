@@ -8,6 +8,10 @@ role: "Designed the pipeline and led the team of 15"
 tools: ["Python", "AWS Textract", "EKS", "n8n", "PostgreSQL"]
 status: "Delivered"
 result: "About 500,000 documents processed, on a design built for millions, at $0.015 to $0.15 a page."
+when: "Nov 2025 to Sep 2026"
+post: "AI Automation Manager"
+problem: "A client named the price they would pay per document. Sending every page to a paid reading service cost more than that."
+fix: "Free tools read the easy pages, paid reading takes the hard ones, and a person checks the rest. I designed it and led the team of 15."
 scene: "docs"
 order: 1
 ---

@@ -396,18 +396,30 @@ all('.mag').forEach((m) => {
   fresh();
 }
 
-// Work reel: each project is a small looping scene. Hovering a card speeds its scene up.
+// The story: each scene plays while it is on screen, the line fills as the page scrolls, and chapters rise in.
 {
-  const films = all('.film');
-  films.forEach((f, i) => {
-    const ctl = play(f.querySelector('canvas'), f.dataset.scene, i + 1.4);
-    f.addEventListener('pointerenter', () => (ctl.to = 2.4));
-    f.addEventListener('pointerleave', () => (ctl.to = 1));
+  const story = $('story'), chaps = all('.chap', story);
+  all('[data-scene]', story).forEach((el, i) => {
+    const ctl = play(el.querySelector('canvas'), el.dataset.scene, i + 1.4);
+    el.addEventListener('pointerenter', () => (ctl.to = 2.4));
+    el.addEventListener('pointerleave', () => (ctl.to = 1));
   });
-  const move = (d) => $('strip').scrollBy({ left: d * (films[1].offsetLeft - films[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' });
-  $('prev').onclick = () => move(-1);
-  $('next').onclick = () => move(1);
-  $('strip').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); move(d); } });
+  if (calm) chaps.forEach((c) => c.classList.add('on'));
+  else {
+    story.classList.add('live');
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('seen')), { rootMargin: '0px 0px -10% 0px' });
+    all('.chap, .minis', story).forEach((c) => io.observe(c));
+    let tick = 0;
+    const fill = () => {
+      tick = 0;
+      const r = story.getBoundingClientRect(), line = innerHeight * 0.62;
+      story.style.setProperty('--p', cl((line - r.top) / r.height).toFixed(4));
+      chaps.forEach((c) => c.classList.toggle('on', c.querySelector('.dot').getBoundingClientRect().top < line));
+    };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(fill); }, { passive: true });
+    addEventListener('resize', fill);
+    fill();
+  }
 }
 
 // Tools: the visitor's picks write the first line of a message to copy.

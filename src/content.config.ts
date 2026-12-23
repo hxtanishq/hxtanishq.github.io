@@ -15,6 +15,11 @@ const projects = defineCollection({
     tools: z.array(z.string()),
     status: z.enum(['In production', 'Delivered', 'Built and tested']),
     result: z.string(),
+    // For the storyline on the home page: when it happened, the post held then, and the story in two lines.
+    when: z.string().optional(),
+    post: z.string().optional(),
+    problem: z.string().optional(),
+    fix: z.string().optional(),
     // The moving drawing shown beside the result. One of the scenes in src/scripts/scenes.js.
     scene: z.enum(['docs', 'print', 'site', 'chat', 'voice', 'inbox']).optional(),
     order: z.number(),

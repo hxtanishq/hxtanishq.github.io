@@ -1,6 +1,6 @@
-// Project scenes: small looping drawings on a 560 x 350 canvas.
-// Used by the work reel on the home page and at the top of each case study.
-import { cl, sm, INK, SKY, SUN, LN, BLUE, FONT, live, fitc } from './kit.js';
+// Project scenes: small drawings on a 560 x 350 canvas.
+// The home page storyline loops one scene per project. A case study plays its scene in acts, one for each part of the story.
+import { calm, cl, sm, INK, SKY, SUN, LN, BLUE, FONT, live, fitc } from './kit.js';
 
 const rr = (g, x, y, a, b, r, f) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, a, b, r); g.fill(); };
 const tx = (g, s, x, y, f = '#fff', z = 18, al = 'center') => { g.fillStyle = f; g.font = `700 ${z}px ${FONT}`; g.textAlign = al; g.fillText(s, x, y); };
@@ -8,6 +8,8 @@ const page = (g, x, y, f, k = 'rgba(10,16,56,.5)') => { rr(g, x - 15, y - 19, 30
 const curve = (g, x0, y0, x1, y1) => { g.strokeStyle = LN; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo((x0 + x1) / 2, y0, (x0 + x1) / 2, y1, x1, y1); g.stroke(); };
 const on = (x0, y0, x1, y1, k) => { const a = 1 - k, m = (x0 + x1) / 2; return [a * a * a * x0 + 3 * a * a * k * m + 3 * a * k * k * m + k * k * k * x1, a * a * a * y0 + 3 * a * a * k * y0 + 3 * a * k * k * y1 + k * k * k * y1]; };
 const dot = (g, p, f) => { g.fillStyle = f; g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.fill(); };
+const line = (g, x0, y0, x1, y1, w = 4, c = LN, dash = []) => { g.strokeStyle = c; g.lineWidth = w; g.setLineDash(dash); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.setLineDash([]); };
+const tick = (g, x, y, c = INK, z = 1) => { g.strokeStyle = c; g.lineWidth = 4 * z; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - 8 * z, y); g.lineTo(x - 2 * z, y + 6 * z); g.lineTo(x + 9 * z, y - 7 * z); g.stroke(); g.lineCap = 'butt'; g.lineJoin = 'miter'; };
 const scenes = {
   docs: (g, t) => {
     const Y = [80, 176, 272], C = ['#fff', SKY, SUN];
@@ -77,6 +79,126 @@ const scenes = {
   },
 };
 
+// Parts shared by the acts below.
+// A cost meter: a dashed line for the price the client named, and a bar that rises to k of its height.
+const meter = (g, k) => {
+  const base = 296, h = 212 * k, at = 170;
+  if (h > 1) { rr(g, 472, base - h, 62, h, 8, '#fff'); if (base - h < at) rr(g, 472, base - h, 62, at - (base - h), [8, 8, 0, 0], SUN); }
+  line(g, 372, at, 548, at, 3, '#fff', [8, 7]);
+  tx(g, 'Their price', 372, at - 12, '#fff', 17, 'left'); tx(g, 'Cost', 503, 326, SKY, 17);
+};
+// An empty browser window, x pixels from the left.
+const win = (g, x) => {
+  rr(g, x, 34, 340, 286, 16, '#fff'); rr(g, x, 34, 340, 34, [16, 16, 0, 0], SKY);
+  g.fillStyle = INK; [0, 1, 2].forEach((i) => { g.beginPath(); g.arc(x + 20 + i * 16, 51, 4.5, 0, 7); g.fill(); });
+};
+const slot = (g, x, y, a) => { g.globalAlpha = a; g.strokeStyle = BLUE; g.lineWidth = 3; g.setLineDash([9, 7]); g.beginPath(); g.roundRect(x, y, 304, 60, 12); g.stroke(); g.setLineDash([]); };
+
+// Each case study's scene in acts, in the order of its headings. An act gets the looping clock t
+// and the seconds s since it came on, so it can make an entrance. The last act stays for any later heading.
+const acts = {
+  docs: [
+    // The problem: documents keep arriving, and the client has named a price for each one.
+    (g, t, s) => {
+      for (let k = 0; k < 24; k++) {
+        const a = sm(s * 1.6 - k * 0.09);
+        if (a) { g.globalAlpha = a; page(g, 58 + (k % 6) * 44 - (1 - a) * 60, 86 + ((k / 6) | 0) * 58, k % 5 === 3 ? SKY : '#fff'); }
+      }
+      g.globalAlpha = 1;
+      const b = Math.sin(t * 2.2) * 3;
+      rr(g, 356, 126 + b, 172, 98, 16, SUN); tx(g, 'Their price', 442, 168 + b, INK, 20); tx(g, 'per document', 442, 196 + b, INK, 20);
+    },
+    // What was wrong: one route for every page, and the bill climbs past the price.
+    (g, t, s) => {
+      line(g, -10, 216, 318, 216);
+      for (let k = 0; k < 6; k++) { const x = ((t * 0.13 + k / 6) % 1) * 366 - 30; g.globalAlpha = cl((336 - x) / 30); page(g, x, 216, x > 182 ? SKY : '#fff'); }
+      g.globalAlpha = 1;
+      rr(g, 108, 180, 150, 72, 14, SKY); tx(g, 'Paid reading', 183, 223, INK);
+      meter(g, sm(s / 1.6));
+    },
+    // What we did: sort first, then three routes.
+    (g, t) => scenes.docs(g, t),
+    // The result.
+    (g, t, s) => {
+      tx(g, 'About', 280, 70, SKY, 20); tx(g, Math.round(500000 * sm(s / 1.8)).toLocaleString('en-US'), 280, 146, '#fff', 76); tx(g, 'documents', 280, 184, SKY, 22);
+      rr(g, 130, 208, 300, 56, 28, SUN); tx(g, '$0.015 to $0.15 a page', 280, 244, INK, 22);
+      line(g, -10, 314, 570, 314, 3);
+      for (let k = 0; k < 9; k++) page(g, ((t * 0.1 + k / 9) % 1) * 620 - 30, 314, k % 4 === 1 ? SKY : k % 4 === 3 ? SUN : '#fff');
+    },
+  ],
+  print: [
+    // The problem: after the order arrives, every step is one more thing to do by hand.
+    (g, t, s) => {
+      rr(g, 30, 136, 130, 80, 14, SUN); tx(g, 'New order', 95, 182, INK); tx(g, 'By hand', 95, 250, SKY, 18);
+      const now = ((t * 0.5) | 0) % 6;
+      ['Invoice', 'Job ticket', 'Assign a vendor', 'Track shipping', 'Chase the vendor'].forEach((n, i) => {
+        const y = 34 + i * 60, hot = i === now;
+        g.globalAlpha = sm(s * 2 - i * 0.25);
+        rr(g, 214, y, 316, 46, 12, hot ? '#fff' : '#2438d8'); tx(g, n, 270, y + 29, hot ? INK : '#fff', 18, 'left');
+        if (i < now) { g.fillStyle = '#fff'; g.beginPath(); g.arc(241, y + 23, 11, 0, 7); g.fill(); tick(g, 241, y + 23, INK, 0.62); }
+        else { g.strokeStyle = hot ? INK : '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(241, y + 23, 10, 0, 7); g.stroke(); }
+      });
+      g.globalAlpha = 1;
+    },
+    // What we did: one order fans out on its own.
+    (g, t) => scenes.print(g, t),
+    // The result: the order rides the line, and each station is done as it passes.
+    (g, t, s) => {
+      const X = [150, 262, 374, 486], x = 56 + cl((s > 90 ? 0.95 : (t * 0.18) % 1) * 1.2) * 452;
+      line(g, 40, 190, 530, 190);
+      ['Invoice', 'Job ticket', 'Vendor', 'Shipping'].forEach((n, i) => {
+        const ok = x >= X[i];
+        g.fillStyle = ok ? '#fff' : '#2438d8'; g.beginPath(); g.arc(X[i], 190, 22, 0, 7); g.fill();
+        if (ok) tick(g, X[i], 190);
+        tx(g, n, X[i], 248, ok ? '#fff' : SKY, 17);
+      });
+      line(g, x, 142, x, 166, 3, SUN); rr(g, x - 44, 96, 88, 46, 12, SUN); tx(g, 'Order', x, 126, INK, 18);
+    },
+  ],
+  site: [
+    // The problem: an empty site and the three things it has to do.
+    (g, t, s) => {
+      win(g, 110);
+      ['Explain the practice', 'Take inquiries', 'Book a consultation'].forEach((n, i) => {
+        const y = 84 + i * 76, a = sm(s * 2 - i * 0.3) * (0.6 + 0.4 * Math.abs(Math.sin(t * 1.4 - i * 0.9)));
+        slot(g, 128, y, a); tx(g, n, 280, y + 37, INK, 18);
+      });
+      g.globalAlpha = 1;
+    },
+    // What I did: the three parts get built, then hosting, DNS and email around them.
+    (g, t, s) => {
+      win(g, 28);
+      ['Three practice areas', '12-field intake form', 'Setmore booking'].forEach((n, i) => {
+        const y = 84 + i * 76, k = sm(s * 1.5 - i * 0.6);
+        slot(g, 46, y, 1 - k); g.globalAlpha = k; rr(g, 46, y, 304, 60, 12, BLUE); tx(g, n, 64, y + 37, '#fff', 18, 'left'); tick(g, 322, y + 30, '#fff', 0.8);
+        g.globalAlpha = 1 - k; tx(g, n, 64, y + 37, INK, 18, 'left'); g.globalAlpha = 1;
+      });
+      ['Hosting', 'DNS', 'Email'].forEach((n, i) => {
+        const y = 104 + i * 64, ok = s > 2 + i * 0.5;
+        rr(g, 400, y, 132, 46, 23, ok ? SUN : '#2438d8'); tx(g, n, 446, y + 29, ok ? INK : '#fff', 17, 'left');
+        if (ok) tick(g, 424, y + 23, INK, 0.7); else { g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(424, y + 23, 9, 0, 7); g.stroke(); }
+      });
+    },
+    // When the fake inquiries came: people get through, bots are turned back.
+    (g, t) => scenes.site(g, t),
+    // The result: inquiries arrive and consultations get booked.
+    (g, t, s) => {
+      const head = (x, n) => { rr(g, x, 34, 230, 214, 16, '#fff'); rr(g, x, 34, 230, 36, [16, 16, 0, 0], SKY); tx(g, n, x + 115, 59, INK, 17); };
+      head(36, 'Inquiries');
+      const n = s > 90 ? 4 : ((t * 0.7) | 0) % 6;
+      for (let i = 0; i < 4; i++) {
+        const y = 84 + i * 38, on = i < n;
+        rr(g, 50, y, 202, 28, 8, on ? SKY : '#eef2ff');
+        if (on) { g.fillStyle = BLUE; g.beginPath(); g.arc(66, y + 14, 6, 0, 7); g.fill(); g.fillStyle = 'rgba(10,16,56,.55)'; g.fillRect(82, y + 9, 96, 3); g.fillRect(82, y + 16, 140, 3); }
+      }
+      head(294, 'Bookings');
+      const m = s > 90 ? 9 : ((t * 0.55) | 0) % 14;
+      for (let i = 0; i < 12; i++) rr(g, 312 + (i % 4) * 50, 86 + ((i / 4) | 0) * 50, 40, 38, 6, i < m ? BLUE : SKY);
+      rr(g, 140, 272, 280, 50, 25, SUN); tx(g, 'Live since October 2026', 280, 304, INK, 20);
+    },
+  ],
+};
+
 // Start a scene on a canvas. Returns a handle: set .to above 1 to speed the scene up.
 export const play = (cv, name, t0 = 1.4) => {
   const scene = scenes[name], g = cv.getContext('2d'), ctl = { to: 1 };
@@ -89,4 +211,29 @@ export const play = (cv, name, t0 = 1.4) => {
     g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, 560, 352); scene(g, t);
   });
   return ctl;
+};
+
+// Play a scene in acts on a canvas. Returns a handle: go(i) moves to act i with a short fade.
+export const stage = (cv, name) => {
+  const list = acts[name] || (scenes[name] ? [scenes[name]] : []), g = cv.getContext('2d');
+  let cur = 0, want = 0, t = 1.4, lt = 0, t0 = performance.now(), timer = 0;
+  const draw = (n) => {
+    t += Math.min(0.05, (n - lt) / 1000); lt = n;
+    fitc(cv, 2, 0.625);
+    const z = cv.width / 560;
+    g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, 560, 352);
+    list[cur](g, t, calm ? 99 : (performance.now() - t0) / 1000);
+  };
+  if (list.length) live(cv, draw);
+  return {
+    count: list.length,
+    go(i) {
+      i = Math.max(0, Math.min(i, list.length - 1));
+      if (i === want) return;
+      want = i;
+      if (calm) { cur = i; draw(0); return; }
+      cv.style.opacity = 0; clearTimeout(timer);
+      timer = setTimeout(() => { cur = want; t0 = performance.now(); cv.style.opacity = 1; }, 170);
+    },
+  };
 };

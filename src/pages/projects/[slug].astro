@@ -1,5 +1,8 @@
 ---
-/** One case study. The story is the Markdown body of the file in src/content/projects. */
+/**
+ * One case study, told as a story. The Markdown body in src/content/projects is split into parts at each
+ * heading. The scene stays in view and changes as each part arrives.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SEO from '../../components/SEO.astro';
 import StructuredData from '../../components/StructuredData.astro';
@@ -8,11 +11,14 @@ import Cta from '../../components/Cta.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, chapter: i + 1, total: projects.length, next: projects[i + 1] },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, chapter, total, next } = Astro.props;
 const { Content } = await render(project);
 const { title, summary, description, client, kind, role, tools, status, result, scene } = project.data;
 ---
@@ -21,10 +27,11 @@ const { title, summary, description, client, kind, role, tools, status, result, 
     <SEO title={title} description={description ?? summary} type="article" />
     <StructuredData type="Project" data={{ title, description: description ?? summary, tools, kind, result }} />
     <StructuredData type="BreadcrumbList" data={{ items: [{ name: 'Home', url: '/' }, { name: 'Work', url: '/projects/' }, { name: title, url: `/projects/${project.id}/` }] }} />
+    <noscript><style>.stage { display: none; } .tale { grid-template-columns: minmax(0, 880px); }</style></noscript>
   </Fragment>
   <article class="w page">
     <header class="page-head">
-      <p class="meta"><span class="pill">{kind}</span><span class="pill sun">{status}</span></p>
+      <p class="meta"><span class="pill ink">Chapter {chapter} of {total}</span><span class="pill">{kind}</span><span class="pill sun">{status}</span></p>
       <h1>{title}</h1>
       <p class="in">{summary}</p>
       <dl class="facts">
@@ -33,18 +40,57 @@ const { title, summary, description, client, kind, role, tools, status, result, 
         <div><dt>Built with</dt><dd>{tools.join(', ')}</dd></div>
       </dl>
     </header>
-    <div class:list={['outcome', { 'has-scene': scene }]}>
-      <p class="result">{result}</p>
-      {scene && <canvas class="scene" data-scene={scene} aria-hidden="true"></canvas>}
+    <p class="result">{result}</p>
+    <div class:list={['tale', { solo: !scene }]}>
+      {scene && (
+        <div class="stage" aria-hidden="true">
+          <canvas data-scene={scene}></canvas>
+          <p class="cue"><b>1</b><span></span><span class="pips"></span></p>
+        </div>
+      )}
+      <div class="beats prose">
+        <Content />
+      </div>
     </div>
-    <div class="sheet narrow prose">
-      <Content />
-    </div>
-    <BackLink href="/projects/" text="All work" />
+    {next && (
+      <a class="card paper onward" href={`/projects/${next.id}/`}>
+        <span class="row"><span class="pill ink">Chapter {chapter + 1} of {total}</span></span>
+        <h2>{next.data.title}</h2>
+        <p>{next.data.summary}</p>
+        <span class="more">Read the next chapter &rarr;</span>
+      </a>
+    )}
+    <BackLink href="/#work" text="Back to the story" />
     <Cta />
   </article>
   <script>
-    import { play } from '../../scripts/scenes.js';
-    document.querySelectorAll<HTMLCanvasElement>('canvas.scene').forEach((cv) => play(cv, cv.dataset.scene));
+    import { stage } from '../../scripts/scenes.js';
+
+    // The part of the story nearest the reading line picks the act the scene plays.
+    const tale = document.querySelector<HTMLElement>('.tale');
+    const cv = tale?.querySelector('canvas');
+    if (tale && cv) {
+      const parts = [...tale.querySelectorAll<HTMLElement>('.beat')];
+      const ctl = stage(cv, cv.dataset.scene);
+      const num = tale.querySelector('.cue b')!, name = tale.querySelector('.cue span')!, pips = tale.querySelector('.pips')!;
+      pips.innerHTML = parts.map(() => '<i></i>').join('');
+      let cur = -1, tick = 0;
+      const pick = () => {
+        tick = 0;
+        const line = innerHeight * 0.6;
+        let i = 0;
+        parts.forEach((part, k) => { if (part.getBoundingClientRect().top < line) i = k; });
+        if (i === cur) return;
+        cur = i;
+        ctl.go(i);
+        parts.forEach((part, k) => part.classList.toggle('on', k === i));
+        num.textContent = String(i + 1);
+        name.textContent = parts[i].querySelector('h2')?.textContent ?? '';
+        [...pips.children].forEach((pip, k) => pip.classList.toggle('on', k <= i));
+      };
+      addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(pick); }, { passive: true });
+      addEventListener('resize', pick);
+      pick();
+    }
   </script>
 </BaseLayout>

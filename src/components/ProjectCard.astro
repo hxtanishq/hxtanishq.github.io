@@ -8,13 +8,14 @@ interface Props {
   kind: string;
   status: string;
   tools: readonly string[];
+  chapter?: number;
 }
-const { href, title, summary, client, kind, status, tools } = Astro.props;
+const { href, title, summary, client, kind, status, tools, chapter } = Astro.props;
 ---
 <a class="card paper" href={href}>
-  <span class="row"><span class="pill">{kind}</span><span class="pill sun">{status}</span></span>
+  <span class="row">{chapter && <span class="pill ink">Chapter {chapter}</span>}<span class="pill">{kind}</span><span class="pill sun">{status}</span></span>
   <h2>{title}</h2>
   <p>{summary}</p>
   <span class="small">{client}. {tools.join(', ')}.</span>
-  <span class="more">Read the case study &rarr;</span>
+  <span class="more">Read the full story &rarr;</span>
 </a>

@@ -110,25 +110,8 @@ export const bots: [string, string, string, number, string][] = [
   ['Priya N.', 'priya.n@example.com', 'Following up on my message from Tuesday about the booking.', 0, 'She really did write on Tuesday.'],
 ];
 
-export const films: { scene: string; title: string; text: string; href?: string }[] = [
-  {
-    scene: 'docs',
-    title: '500,000 documents at $0.015 to $0.15 a page',
-    text: 'Easy pages go to free tools, hard ones to paid reading, unsure ones to a person. I designed it and led the team of 15.',
-    href: '/projects/document-pipeline/',
-  },
-  {
-    scene: 'print',
-    title: 'Print orders that move themselves',
-    text: 'One order creates its invoice and job ticket and finds its vendor. n8n, for a print company in Toronto.',
-    href: '/projects/print-order-automation/',
-  },
-  {
-    scene: 'site',
-    title: 'A website for a Minnesota attorney',
-    text: 'WordPress with intake forms and Setmore booking, on Nexcess hosting behind Cloudflare. When fake inquiries came in, I used AI agents and Cloudflare tools to block them.',
-    href: '/projects/attorney-website/',
-  },
+// Smaller builds shown at the end of the storyline. The case studies themselves live in src/content/projects.
+export const sideBuilds: { scene: string; title: string; text: string }[] = [
   {
     scene: 'chat',
     title: 'A sales assistant on WhatsApp and Telegram',

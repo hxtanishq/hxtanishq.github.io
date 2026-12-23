@@ -14,18 +14,21 @@ export const services: { id: string; title: string; text: string; tools: string[
     title: 'AI agents and agent teams',
     text: 'I put language models to work inside a process: sorting, drafting and routing, with a person approving the steps that matter. I work with CrewAI, MCP and models such as Claude and ChatGPT.',
     tools: ['CrewAI', 'MCP', 'Claude', 'ChatGPT', 'Codex', 'Vertex AI', 'Bedrock', 'LangChain'],
+    proof: { text: 'Try it: approve the work of an agent team', href: '/#team' },
   },
   {
     id: 'voice',
     title: 'Voice agents',
     text: 'I build voice agents with ElevenLabs and Vapi. They pick up a call, check a calendar, save the lead and pass the call to a person when it needs one.',
     tools: ['ElevenLabs', 'Vapi'],
+    proof: { text: 'Listen: a sample voice agent call', href: '/#agents' },
   },
   {
     id: 'chat',
     title: 'Chatbots for WhatsApp, Telegram and support inboxes',
     text: 'I built a WhatsApp and Telegram sales assistant for a watch business in Dubai, a support chatbot that answers in a custom voice, and chatbots and social media automation on Chatwoot, with a person ready to step in.',
     tools: ['Chatwoot', 'WhatsApp', 'Telegram', 'ElevenLabs'],
+    proof: { text: 'See the smaller projects', href: '/projects/' },
   },
   {
     id: 'crm',

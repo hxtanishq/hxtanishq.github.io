@@ -1,5 +1,13 @@
 // Everything the home page shows or plays with. Sample data is labelled as sample on the page.
 
+// The opening's proof row. Each figure is stated in full in a case study or on the resume.
+export const proof: [string, string][] = [
+  ['500,000', 'documents processed'],
+  ['$0.015', 'to $0.15 a page'],
+  ['15', 'people on the team I led'],
+  ['30 to 40%', 'less manual work on leads'],
+];
+
 export const trays = ['CRM', 'Calendar', 'Reply', 'A person'];
 
 // [where it came from, the message, the tray it belongs in]
@@ -111,14 +119,14 @@ export const films: { scene: string; title: string; text: string; href?: string 
   },
   {
     scene: 'print',
-    title: 'Print orders that file themselves',
+    title: 'Print orders that move themselves',
     text: 'One order creates its invoice and job ticket and finds its vendor. n8n, for a print company in Toronto.',
     href: '/projects/print-order-automation/',
   },
   {
     scene: 'site',
     title: 'A website for a Minnesota attorney',
-    text: 'WordPress with intake forms and Setmore booking, on Nexcess hosting behind Cloudflare. When fake enquiries came in, I used AI agents and Cloudflare tools to block them.',
+    text: 'WordPress with intake forms and Setmore booking, on Nexcess hosting behind Cloudflare. When fake inquiries came in, I used AI agents and Cloudflare tools to block them.',
     href: '/projects/attorney-website/',
   },
   {
@@ -149,23 +157,23 @@ export const tools: [string, string[]][] = [
 
 // [words that point to this answer, the answer]. Matched in the browser. No AI model is involved.
 export const kb: [string, string][] = [
-  ['voice phone call elevenlabs vapi speak agent', 'Tanishq builds voice agents with ElevenLabs and Vapi. He has also built a support chatbot that answers in a custom voice.'],
-  ['chatbot chat bot chatwoot whatsapp telegram support social media inbox', 'He has built chatbots and social media automation on Chatwoot, and a WhatsApp and Telegram sales assistant for a watch business in Dubai.'],
-  ['agents crewai mcp team workforce claude chatgpt codex vertex antigravity gemini llm model ai', 'He works with AI agents and agent teams, using CrewAI, MCP and models such as Claude and ChatGPT. He also uses Codex, Antigravity and Vertex AI.'],
-  ['document documents ocr textract page pages pdf invoice extraction scan', 'He designed a pipeline that processed about 500,000 documents at $0.015 to $0.15 a page, and led the team of 15 that built it.'],
-  ['n8n make zapier workato power automate workflow automation automate', 'He automates work in n8n, Make, Zapier, Workato and Power Automate, and writes Python when those tools are not enough.'],
-  ['crm hubspot gohighlevel activecampaign airtable lead leads sales trello', 'He has worked with HubSpot, GoHighLevel, ActiveCampaign, Airtable, SmartSuite and Trello.'],
-  ['website wordpress attorney lawyer law site web setmore booking nexcess hosting intake', 'He built a WordPress website for a Minnesota attorney, with intake forms, Setmore booking and hosting on Nexcess behind Cloudflare.'],
-  ['spam bots fake security cloudflare turnstile secure protect', "He blocked fake form submissions on an attorney's website using AI agents and Cloudflare tools: a hidden trap field, Cloudflare Turnstile and a rule for links."],
+  ['voice phone call elevenlabs vapi speak agent', 'I build voice agents with ElevenLabs and Vapi. I have also built a support chatbot that answers in a custom voice.'],
+  ['chatbot chat bot chatwoot whatsapp telegram support social media inbox', 'I have built chatbots and social media automation on Chatwoot, and a WhatsApp and Telegram sales assistant for a watch business in Dubai.'],
+  ['agents crewai mcp team workforce claude chatgpt codex vertex antigravity gemini llm model ai', 'I work with AI agents and agent teams, using CrewAI, MCP and models such as Claude and ChatGPT. I also use Codex, Antigravity and Vertex AI.'],
+  ['document documents ocr textract page pages pdf invoice extraction scan', 'I designed a pipeline that processed about 500,000 documents at $0.015 to $0.15 a page, and led the team of 15 that built it.'],
+  ['n8n make zapier workato power automate workflow automation automate', 'I automate work in n8n, Make, Zapier, Workato and Power Automate, and write Python when those tools are not enough.'],
+  ['crm hubspot gohighlevel activecampaign airtable lead leads sales trello', 'I have worked with HubSpot, GoHighLevel, ActiveCampaign, Airtable, SmartSuite and Trello.'],
+  ['website wordpress attorney lawyer law site web setmore booking nexcess hosting intake', 'I built a WordPress website for a Minnesota attorney, with intake forms, Setmore booking and hosting on Nexcess behind Cloudflare.'],
+  ['spam bots fake security cloudflare turnstile secure protect', "I blocked fake form submissions on an attorney's website using AI agents and Cloudflare tools: a hidden trap field, Cloudflare Turnstile and a rule for links."],
   ['price pricing cost charge rate rates budget much fee expensive', 'It depends on the process. You see the scope and the cost before anything is built.'],
   ['long time weeks days deadline fast start', 'It depends on the process, so the first call is about what your team does by hand. The scope comes before any building.'],
-  ['where based location timezone remote country india live', 'He is based in Pune, India, and works remotely with teams in North America and Europe.'],
-  ['experience background worked career job jobs company history years', 'He is an AI engineer at Productist.AI. Before that he was AI Automation Manager at PrintDeed in Toronto, leading a team of 15.'],
-  ['study degree education university college certificate', 'He has a B.E. in Artificial Intelligence and Data Science from Savitribai Phule Pune University.'],
-  ['code python developer programming javascript react next fastapi sql aws cloud', 'He writes Python, JavaScript and SQL, builds with FastAPI, Next.js and React, and runs work on AWS.'],
-  ['print order orders toronto vendor job ticket', 'He automated print orders in n8n for a company in Toronto: one order creates its invoice and job ticket and finds its vendor.'],
-  ['hire contact book meet email talk reach work together available project', 'The quickest way is to book a call and tell him what your team still does by hand.'],
-  ['who tanishq you do what hello hi', 'Tanishq automates the manual middle of a business: orders, leads, calls and chats, using automations, AI agents and voice agents.'],
+  ['where based location timezone remote country india live', "I'm based in Pune, India, and work remotely with teams in North America and Europe."],
+  ['experience background worked career job jobs company history years', "I'm an AI engineer at Productist.AI. Before that I was AI Automation Manager at PrintDeed in Toronto, leading a team of 15."],
+  ['study degree education university college certificate', 'I have a B.E. in Artificial Intelligence and Data Science from Savitribai Phule Pune University.'],
+  ['code python developer programming javascript react next fastapi sql aws cloud', 'I write Python, JavaScript and SQL, build with FastAPI, Next.js and React, and run work on AWS.'],
+  ['print order orders toronto vendor job ticket', 'I led the team that automated print orders in n8n for a print company in Toronto: one order creates its invoice and job ticket and finds its vendor.'],
+  ['hire contact book meet email talk reach work together available project', 'The quickest way is to book a call and tell me what your team still does by hand.'],
+  ['who tanishq you do what hello hi', "I'm Tanishq. I automate the manual middle of a business: orders, leads, calls and chats, using automations, AI agents and voice agents."],
 ];
 
 export const questions = [

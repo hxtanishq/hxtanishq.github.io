@@ -3,7 +3,7 @@
 export const about = [
   "I'm an AI automation engineer and developer based in Pune, India, working remotely with teams in North America and Europe.",
   'My work sits between two things that usually get hired separately. One is automation: connecting the tools a business already uses so people stop retyping, and putting AI agents and voice agents where they save real time. The other is software engineering: the Python, APIs and cloud systems underneath, for when a workflow tool is not enough.',
-  "Before my current role I was AI Automation Manager at a print company in Toronto, where I led a team of 15 and designed a document pipeline that processed about 500,000 documents. Today I'm an AI engineer at Productist.AI.",
+  "Before my current role I was AI Automation Manager at PrintDeed, a print company in Toronto, where I led a team of 15 and designed a document pipeline that processed about 500,000 documents. Today I'm an AI engineer at Productist.AI.",
   'I have a degree in Artificial Intelligence and Data Science from Savitribai Phule Pune University.',
 ];
 
@@ -31,7 +31,7 @@ export const jobs = [
       'Architected a document pipeline for a US client and led a team of 15, with AWS as project partner, processing about 500,000 documents on a design built for millions.',
       'Designed extraction to a cost target of $0.015 to $0.15 a page by running open-source Python on self-managed EKS ahead of Amazon Textract.',
       'Led the team that delivered 157-class document classification at about $0.0012 a document.',
-      'Directed insurance claims automation, from drug-code matching to human review, and the digitising of school records going back to the 1900s.',
+      'Directed insurance claims automation, from drug-code matching to human review, and the digitizing of school records going back to the 1900s.',
       'Managed delivery of a multi-tenant SaaS platform for quoting, payments and order approvals.',
     ],
   },

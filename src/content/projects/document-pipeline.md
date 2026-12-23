@@ -8,6 +8,7 @@ role: "Designed the pipeline and led the team of 15"
 tools: ["Python", "AWS Textract", "EKS", "n8n", "PostgreSQL"]
 status: "Delivered"
 result: "About 500,000 documents processed, on a design built for millions, at $0.015 to $0.15 a page."
+scene: "docs"
 order: 1
 ---
 

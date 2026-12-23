@@ -7,6 +7,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Cta from '../../components/Cta.astro';
 import { getCollection } from 'astro:content';
 import { sideProjects } from '../../data/profile';
+import { siteConfig } from '../../config';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -24,6 +25,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       {projects.map((p) => (
         <ProjectCard href={`/projects/${p.id}/`} title={p.data.title} summary={p.data.summary} client={p.data.client} kind={p.data.kind} status={p.data.status} tools={p.data.tools} />
       ))}
+      {projects.length % 2 === 1 && (
+        <a class="card hollow" href={siteConfig.booking}>
+          <h2>Is your process the next one here?</h2>
+          <p>Tell me what your team still does by hand, and what it costs you now.</p>
+          <span class="more">Book a call &rarr;</span>
+        </a>
+      )}
     </div>
     <h2 class="sub">Smaller projects</h2>
     <div class="cards" style="margin-top:22px">

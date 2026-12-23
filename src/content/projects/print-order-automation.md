@@ -8,6 +8,7 @@ role: "Led the team that built it"
 tools: ["n8n", "REST APIs", "PostgreSQL"]
 status: "Delivered"
 result: "One order now creates its invoice and job ticket, finds its vendor and is tracked to shipping."
+scene: "print"
 order: 2
 ---
 

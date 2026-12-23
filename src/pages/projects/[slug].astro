@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, description, client, kind, role, tools, status, result } = project.data;
+const { title, summary, description, client, kind, role, tools, status, result, scene } = project.data;
 ---
 <BaseLayout>
   <Fragment slot="head">
@@ -33,11 +33,18 @@ const { title, summary, description, client, kind, role, tools, status, result }
         <div><dt>Built with</dt><dd>{tools.join(', ')}</dd></div>
       </dl>
     </header>
-    <p class="result">{result}</p>
+    <div class:list={['outcome', { 'has-scene': scene }]}>
+      <p class="result">{result}</p>
+      {scene && <canvas class="scene" data-scene={scene} aria-hidden="true"></canvas>}
+    </div>
     <div class="sheet narrow prose">
       <Content />
     </div>
     <BackLink href="/projects/" text="All work" />
     <Cta />
   </article>
+  <script>
+    import { play } from '../../scripts/scenes.js';
+    document.querySelectorAll<HTMLCanvasElement>('canvas.scene').forEach((cv) => play(cv, cv.dataset.scene));
+  </script>
 </BaseLayout>

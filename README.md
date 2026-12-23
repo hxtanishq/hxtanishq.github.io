@@ -53,9 +53,9 @@ Pushing to `main` builds and publishes the site with GitHub Actions (`.github/wo
 | `src/scripts/home.js` | The home page interactions |
 | `public/audio/` | Voice clips for the sample calls |
 
-## Credits and licence
+## Credits and license
 
-- Theme: [Case](https://github.com/erlandv/case) by Erland, MIT. See `LICENSE`. My code changes in this fork are under the same licence.
+- Theme: [Case](https://github.com/erlandv/case) by Erland, MIT. See `LICENSE`. My code changes in this fork are under the same license.
 - Fonts: Special Gothic and Special Gothic Expanded One, SIL Open Font License, through Fontsource.
 - Sample call voices: generated with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an open-source voice model under Apache-2.0. The calls are scripted samples.
 - The written content, case studies, resume and audio are mine and are not licensed for reuse.

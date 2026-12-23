@@ -2,15 +2,19 @@
 section { padding-block: clamp(48px, 6.4vw, 92px); }
 h2 { font-size: clamp(1.85rem, 4.3vw, 3.3rem); max-width: 15em; }
 .in { font-size: 19px; max-width: 37em; margin-top: 14px; }
-.note { font-size: 15px; margin-top: 16px; max-width: 64ch; color: var(--sky); }
+.note { font-size: 16px; margin-top: 16px; max-width: 64ch; color: var(--sky); }
 .pick { display: flex; gap: 8px; flex-wrap: wrap; }
 .pick button { border: 2px solid currentColor; background: none; border-radius: 99px; padding: 11px 18px; font-weight: 600; transition: background 0.25s, color 0.25s; }
 .pick button:hover { background: #fff; color: var(--ink); }
 .pick button[aria-pressed='true'] { background: var(--sun); color: var(--ink); border-color: var(--sun); }
 
+/* Every other section sits on the theme's darker blue, so the page has a rhythm without a second colour. */
+.band { background: var(--deep); --panel: #0a157f; border-radius: clamp(26px, 4vw, 56px); }
+
 .menu { position: fixed; z-index: 20; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; background: var(--ink); border-radius: 99px; padding: 5px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
 .menu a { position: relative; z-index: 1; padding: 11px clamp(8px, 2.5vw, 17px); font-size: 15.5px; font-weight: 600; text-decoration: none; transition: color 0.25s; white-space: nowrap; }
 .menu a.on { color: var(--ink); }
+@media (max-width: 380px) { .menu a { font-size: 14.5px; padding-inline: 7px; } }
 .menu i { position: absolute; top: 5px; bottom: 5px; left: 0; width: 10px; background: var(--sun); border-radius: 99px; opacity: 0; transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.4, 1), width 0.35s; }
 
 /* Opening: papers and threads */
@@ -19,7 +23,12 @@ h2 { font-size: clamp(1.85rem, 4.3vw, 3.3rem); max-width: 15em; }
 .copy { max-width: 690px; padding-top: clamp(8px, 4vh, 44px); }
 h1 { font-size: clamp(2.3rem, 6.1vw, 4.9rem); }
 .lead { font-size: clamp(1.06rem, 1.6vw, 1.3rem); margin-top: 20px; max-width: 33em; }
-.tally { margin-top: auto; padding-top: 22px; }
+.proof { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 30px; }
+.proof li { display: grid; gap: 4px; align-content: start; border-top: 2px solid rgba(255, 255, 255, 0.6); padding-top: 10px; }
+.proof b { font-family: var(--head); font-weight: 400; font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.proof span { font-size: 15.5px; line-height: 1.3; max-width: 11em; }
+.tally { margin-top: auto; padding-top: 22px; display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; }
+.tally em { font-style: normal; font-size: 15.5px; background: var(--ink); border-radius: 99px; padding: 9px 18px; }
 .tally span { display: inline-flex; gap: 9px; align-items: baseline; background: #fff; color: var(--ink); border-radius: 99px; padding: 8px 20px 9px; font-size: 16px; }
 .tally b { font-family: var(--head); font-weight: 400; font-size: 24px; font-variant-numeric: tabular-nums; }
 
@@ -30,7 +39,7 @@ h1 { font-size: clamp(2.3rem, 6.1vw, 4.9rem); }
 .slip:active { cursor: grabbing; }
 .slip small { color: #4a5078; font-size: 15px; }
 .slip strong { font-size: 21px; line-height: 1.25; }
-.slip::after { content: ''; position: absolute; right: 0; bottom: 0; border: 14px solid; border-color: #b9c6ee var(--deep) var(--deep) #b9c6ee; }
+.slip::after { content: ''; position: absolute; right: 0; bottom: 0; border: 14px solid; border-color: #b9c6ee var(--panel, var(--deep)) var(--panel, var(--deep)) #b9c6ee; }
 .under { position: absolute; width: min(310px, 80%); height: 172px; background: var(--sky); border-radius: 5px; rotate: 4deg; }
 .under + .under { background: var(--sun); rotate: -8deg; }
 .trays { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -101,7 +110,7 @@ h1 { font-size: clamp(2.3rem, 6.1vw, 4.9rem); }
 .arrows svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .strip { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 30px 18px; padding-inline: max(16px, calc((100vw - 1240px) / 2 + 4vw)); scroll-padding-inline: max(16px, calc((100vw - 1240px) / 2 + 4vw)); scrollbar-color: var(--sun) transparent; }
 .film { flex: 0 0 min(540px, 84vw); scroll-snap-align: start; }
-.film canvas { width: 100%; aspect-ratio: 16/10; display: block; border-radius: var(--r); background: var(--deep); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.film canvas { width: 100%; aspect-ratio: 16/10; display: block; border-radius: var(--r); background: var(--panel, var(--deep)); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .film:hover canvas { transform: scale(1.025) rotate(-0.6deg); }
 .film h3 { font-size: clamp(1.3rem, 2.1vw, 1.6rem); margin-top: 20px; }
 .film p { margin-top: 8px; max-width: 35em; }
@@ -145,10 +154,21 @@ h1 { font-size: clamp(2.3rem, 6.1vw, 4.9rem); }
   }
 }
 @media (max-width: 860px) {
+  /* Keep room for the papers under the text, however tall the text gets. */
+  .tally { padding-top: clamp(150px, 24svh, 230px); }
+  .tally em { display: none; }
+  .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-top: 24px; }
   .bench, .two, .groups, .make, .game, .ask { grid-template-columns: minmax(0, 1fr); }
   .seats, .after { grid-template-columns: 1fr 1fr; }
   .stack { min-height: 250px; }
   .seats { gap: 56px 16px; margin-top: 70px; }
   .seat { padding: 14px; min-height: 226px; }
   .seat .b { width: 100%; text-align: center; padding: 12px 6px; }
+}
+@media (max-width: 600px) {
+  /* The call buttons and the sound switch share two rows instead of three. */
+  .bar2 { justify-content: flex-start; gap: 8px; }
+  .bar2 .pick { display: contents; }
+  .pick button { padding: 10px 14px; }
+  #wave { height: 110px; }
 }

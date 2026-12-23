@@ -9,5 +9,8 @@ const year = new Date().getFullYear();
   <a href={siteConfig.social.github} rel="me">GitHub</a>
   <a href="/services/">Services</a>
   <a href="/contact/">Contact</a>
-  <span>Built on the open-source <a href="https://github.com/erlandv/case">Case theme</a>.</span>
+  <span class="fine">
+    {siteConfig.analytics.cloudflareToken && 'No cookies. Visits are counted anonymously with Cloudflare Web Analytics. '}
+    Built on the open-source <a href="https://github.com/erlandv/case">Case theme</a>.
+  </span>
 </footer>

@@ -10,7 +10,7 @@ import SEO from '../components/SEO.astro';
 import StructuredData from '../components/StructuredData.astro';
 import Navigation from '../components/Navigation.astro';
 import { siteConfig } from '../config';
-import { trays, messages, calls, agents, jobs, bots, films, tools, kb, questions, steps } from '../data/home';
+import { proof, trays, messages, calls, agents, jobs, bots, films, tools, kb, questions, steps } from '../data/home';
 import { services } from '../data/services';
 import '../styles/home.css';
 
@@ -29,20 +29,44 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
     <div class="w">
       <div class="copy" id="copy">
         <h1>I automate the manual middle of a business.</h1>
-        <p class="lead">Sweep the loose papers onto the lines. I do that with orders, leads, calls and chats, using automations, AI agents and voice agents.</p>
+        <p class="lead">I'm Tanishq, an AI automation engineer and developer. I take the orders, leads, calls and chats your team handles by hand and make them run on their own, using automations, AI agents and voice agents.</p>
         <div class="go">
           <a class="b mag" href="#try">Try doing it by hand</a>
           <a class="b alt mag" href={siteConfig.booking}>Book a call</a>
         </div>
+        <ul class="proof" aria-label="Results from my work">
+          {proof.map(([figure, label]) => <li><b>{figure}</b><span>{label}</span></li>)}
+        </ul>
       </div>
     </div>
-    <p class="tally w"><span><b id="n">0</b> handled since you arrived</span></p>
+    <p class="tally w"><span><b id="n">0</b> filed since you arrived</span><em>Sweep the loose papers onto the lines.</em></p>
   </header>
 
   <nav class="menu" id="menu" aria-label="Sections">
     <i></i>
-    <a href="#try">Try</a><a href="#agents">Agents</a><a href="#work">Work</a><a href="#kit">Tools</a><a href="#ask">Ask</a><a href="#talk">Talk</a>
+    <a href="#work">Projects</a><a href="#try">Try</a><a href="#agents">Agents</a><a href="#kit">Tools</a><a href="#ask">Ask</a><a href="#talk">Talk</a>
   </nav>
+
+  <section id="work" class="band">
+    <div class="w reel-top">
+      <h2>Work, in motion</h2>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button id="next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Projects">
+      {films.map((f) => (
+        <article class="film" data-scene={f.scene}>
+          <canvas aria-hidden="true"></canvas>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+          {f.href && <a class="more" href={f.href}>Read the case study &rarr;</a>}
+        </article>
+      ))}
+    </div>
+    <p class="w allwork"><a class="b alt" href="/projects/">See the case studies</a></p>
+  </section>
 
   <section id="try">
     <div class="w">
@@ -69,7 +93,7 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
     </div>
   </section>
 
-  <section id="agents">
+  <section id="agents" class="band">
     <div class="w">
       <h2>A voice agent that picks up</h2>
       <p class="in">Choose why you're calling. I build voice agents with ElevenLabs and Vapi. They can check a calendar, save the lead and pass the call to a person.</p>
@@ -118,7 +142,7 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
     </div>
   </section>
 
-  <section id="bots">
+  <section id="bots" class="band">
     <div class="w">
       <h2>Spot the bot</h2>
       <p class="in">Six people filled in a contact form. Some of them aren't people. Swipe left for a bot and right for a person, or use the buttons.</p>
@@ -137,27 +161,6 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
       </div>
       <p class="note">Sample entries. On a real attorney's website I blocked fake submissions with a hidden trap field, Cloudflare Turnstile and a rule for links. <a href="/projects/attorney-website/">Read the case study</a>.</p>
     </div>
-  </section>
-
-  <section id="work">
-    <div class="w reel-top">
-      <h2>Work, in motion</h2>
-      <div class="arrows">
-        <button id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
-        <button id="next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
-      </div>
-    </div>
-    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Projects">
-      {films.map((f) => (
-        <article class="film" data-scene={f.scene}>
-          <canvas aria-hidden="true"></canvas>
-          <h3>{f.title}</h3>
-          <p>{f.text}</p>
-          {f.href && <a class="more" href={f.href}>Read the case study &rarr;</a>}
-        </article>
-      ))}
-    </div>
-    <p class="w allwork"><a class="b alt" href="/projects/">See the case studies</a></p>
   </section>
 
   <section id="kit">
@@ -179,7 +182,7 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
     </div>
   </section>
 
-  <section id="ask">
+  <section id="ask" class="band">
     <div class="w ask">
       <div>
         <h2>Ask my portfolio</h2>

@@ -15,6 +15,8 @@ const projects = defineCollection({
     tools: z.array(z.string()),
     status: z.enum(['In production', 'Delivered', 'Built and tested']),
     result: z.string(),
+    // The moving drawing shown beside the result. One of the scenes in src/scripts/scenes.js.
+    scene: z.enum(['docs', 'print', 'site', 'chat', 'voice', 'inbox']).optional(),
     order: z.number(),
   }),
 });

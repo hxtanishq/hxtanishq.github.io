@@ -40,6 +40,7 @@ button { cursor: pointer; }
 .top nav { display: flex; gap: 2px 20px; flex-wrap: wrap; }
 .top nav a { text-decoration: none; font-weight: 600; padding: 8px 0; border-bottom: 3px solid transparent; }
 .top nav a:hover, .top nav a[aria-current='page'] { border-color: var(--sun); }
+@media (max-width: 480px) { .top nav { gap: 2px 12px; } .top nav a { font-size: 15.5px; } }
 .foot { padding-block: 34px 40px; display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: baseline; font-size: 15.5px; color: var(--sky); }
 .foot a { color: #fff; padding-block: 6px; }
 .foot .grow { flex: 1 1 260px; }
@@ -85,6 +86,11 @@ a.card:hover { transform: translateY(-6px) rotate(-0.4deg); background: var(--sk
 .card .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .card .small { font-size: 15.5px; color: var(--muted); margin-top: auto; padding-top: 6px; }
 .card .more { font-weight: 650; }
+.card a.more { color: var(--blue); }
+section.card, #questions { scroll-margin-top: 24px; }
+.faq > div + div { margin-top: 1.7em; }
+.faq h3 { font-size: clamp(1.15rem, 1.9vw, 1.35rem); line-height: 1.25; }
+.faq h3 + p { margin-top: 0.4em; }
 .sub { font-family: var(--head); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.2rem); margin-top: clamp(40px, 6vw, 72px); }
 .cta { margin-top: clamp(40px, 6vw, 80px); }
 .cta h2 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); max-width: 16em; }

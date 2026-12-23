@@ -12,6 +12,8 @@ It is a fork of [Case](https://github.com/erlandv/case), an MIT-licensed, case-s
 - **About, Resume and Contact pages**, with a resume PDF printed from the resume page.
 - **Self-hosted fonts**, so no visitor data goes to a font service.
 - **Removed** the theme's sample content and the Decisions, Journey, Writing, Speaking and Uses pages.
+- **A Services page with written answers**, for people and for AI assistants that read the site (`src/pages/services.astro`, `src/data/services.ts`).
+- **Search and AI-answer basics.** One title and description per page, structured data that names one person and one site, a sitemap, `/llms.txt`, and a ping to IndexNow after each deploy.
 - **A release check** that stops a publish if wording that is not cleared for publishing appears anywhere (`scripts/check-private.mjs`).
 
 ## How the home page stays light
@@ -43,7 +45,8 @@ Pushing to `main` builds and publishes the site with GitHub Actions (`.github/wo
 
 | Path | What it holds |
 |---|---|
-| `src/config.ts` | Name, links, navigation and the contact form key |
+| `src/config.ts` | Name, links, navigation, the contact form key, the Google and Bing ownership codes and the visitor-count token |
+| `src/data/services.ts` | What I build, and the common questions |
 | `src/data/home.ts` | Everything the home page shows or plays with |
 | `src/data/profile.ts` | Background, roles and skills for About and Resume |
 | `src/content/projects/` | One Markdown file per case study |

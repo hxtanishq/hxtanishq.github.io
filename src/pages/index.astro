@@ -11,6 +11,7 @@ import StructuredData from '../components/StructuredData.astro';
 import Navigation from '../components/Navigation.astro';
 import { siteConfig } from '../config';
 import { trays, messages, calls, agents, jobs, bots, films, tools, kb, questions, steps } from '../data/home';
+import { services } from '../data/services';
 import '../styles/home.css';
 
 const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: siteConfig.booking }).replace(/</g, '\\u003c');
@@ -19,7 +20,7 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
   <Fragment slot="head">
     <SEO title={`${siteConfig.author.name}, ${siteConfig.author.title}`} noSuffix />
     <StructuredData type="WebSite" />
-    <StructuredData type="Person" data={{ skills: tools.flatMap(([, list]) => list) }} />
+    <StructuredData type="Person" data={{ skills: [...services.map((s) => s.title), ...tools.flatMap(([, list]) => list)] }} />
   </Fragment>
 
   <header slot="hero" class="hero" id="top">
@@ -130,11 +131,11 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
           </div>
         </div>
         <div class="found paper box">
-          <h3 id="score" role="status">What the filter sees</h3>
+          <h3 id="score" aria-live="polite">What the filter sees</h3>
           <ul id="found"></ul>
         </div>
       </div>
-      <p class="note">Sample entries. A good filter sees what you can't: a hidden trap field, how fast the form was filled in, and the same words arriving from many senders.</p>
+      <p class="note">Sample entries. On a real attorney's website I blocked fake submissions with a hidden trap field, Cloudflare Turnstile and a rule for links. <a href="/projects/attorney-website/">Read the case study</a>.</p>
     </div>
   </section>
 
@@ -184,6 +185,7 @@ const data = JSON.stringify({ trays, messages, calls, jobs, bots, kb, booking: s
         <h2>Ask my portfolio</h2>
         <p class="in">Type a question or tap one. It answers from a fixed set of facts, right here in your browser.</p>
         <div class="chips" id="chips">{questions.map((q) => <button>{q}</button>)}</div>
+        <p class="note"><a href="/services/#questions">Read all the answers on one page</a></p>
       </div>
       <div class="chat paper box">
         <div class="talk" id="chat" role="log" aria-label="Answers" tabindex="0"></div>

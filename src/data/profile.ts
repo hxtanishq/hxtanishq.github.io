@@ -19,6 +19,7 @@ export const jobs = [
     points: [
       'Built lead capture, CRM and follow-up automations in n8n, Make, Zapier, GoHighLevel, SmartSuite and ActiveCampaign, reducing manual work on lead management by 30 to 40%.',
       'Integrated LLMs into client workflows for classification, content generation and routing.',
+      'Built and launched a WordPress website for an attorney in Minnesota, including intake forms, online booking, hosting and DNS migration, email authentication and spam protection.',
     ],
   },
   {

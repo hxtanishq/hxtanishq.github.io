@@ -445,6 +445,20 @@ all('.mag').forEach((m) => {
       });
       rr(g, 36, 136, 130, 80, 14, SUN); tx(g, 'New order', 101, 182, INK);
     },
+    site: (g, t) => {
+      // Enquiries arrive from the left. The filter lets people through to the calendar and turns bots back.
+      const px = 292;
+      for (let k = 0; k < 7; k++) {
+        const u = (t * 0.17 + k / 7) % 1, fake = k === 1 || k === 2 || k === 4 || k === 6, y = 70 + ((k * 3) % 5) * 52;
+        let x = u * 640 - 40;
+        if (fake) { if (x > px - 24) x = px - 24 - (x - (px - 24)) * 0.9; g.globalAlpha = cl(1.5 - Math.max(0, u - 0.5) * 4); }
+        page(g, x, y, fake ? INK : '#fff', fake ? '#8fa0ff' : undefined); g.globalAlpha = 1;
+      }
+      rr(g, px - 7, 34, 14, 282, 7, SUN); rr(g, px - 62, 146, 124, 54, 14, SUN); tx(g, 'Real or bot?', px, 179, INK, 17);
+      rr(g, 424, 92, 112, 130, 14, '#fff'); rr(g, 424, 92, 112, 30, 14, SKY); tx(g, 'Bookings', 480, 113, INK, 16);
+      const n = ((t * 0.5) | 0) % 9;
+      for (let i = 0; i < 9; i++) rr(g, 436 + (i % 3) * 31, 134 + ((i / 3) | 0) * 27, 24, 20, 4, i <= n ? BLUE : SKY);
+    },
     chat: (g, t) => {
       const p = (t * 0.7) % 7;
       [['Is the steel one in stock?', 0], ['Yes, two left. Want photos?', 1], ['Please. Can you hold one?', 0], ['Held. Who should I call?', 1]].forEach(([s, me], i) => {

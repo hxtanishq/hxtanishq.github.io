@@ -1,6 +1,7 @@
 ---
 title: "500,000 documents at $0.015 to $0.15 a page"
 summary: "A client named the price they would pay per document. Every off-the-shelf route came in above it."
+description: "Case study: a document extraction pipeline that read about 500,000 documents at $0.015 to $0.15 a page, with open-source Python ahead of Amazon Textract."
 client: "A US print and document services client"
 kind: "Document AI"
 role: "Designed the pipeline and led the team of 15"

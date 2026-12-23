@@ -1,146 +1,99 @@
 ---
 /**
- * StructuredData Component
- * 
- * Generates JSON-LD structured data for enhanced search engine understanding.
- * Supports WebSite, Project, Article, Person, and BreadcrumbList schema types.
- * Uses centralized configuration from src/config.ts
- * 
- * @param type - Schema.org type
- * @param data - Data object containing the structured data fields
+ * JSON-LD for search engines and AI answer engines.
+ * Every type points back to one Person and one WebSite by @id, so the site reads as a single entity.
  */
 import { siteConfig } from '../config';
 
 interface Props {
-  type: 'WebSite' | 'Project' | 'Article' | 'Person' | 'BreadcrumbList';
+  type: 'WebSite' | 'Person' | 'ProfilePage' | 'Project' | 'BreadcrumbList' | 'FAQPage' | 'Services';
   data?: Record<string, any>;
 }
 
 const { type, data = {} } = Astro.props;
+const site = siteConfig.url.replace(/\/$/, '');
+const personId = `${site}/#person`;
+const websiteId = `${site}/#website`;
+const abs = (path: string) => (path.startsWith('http') ? path : `${site}${path}`);
 
-// Get site URL from config
-const siteURL = siteConfig.url.endsWith('/') ? siteConfig.url.slice(0, -1) : siteConfig.url;
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: siteConfig.author.name,
+  jobTitle: siteConfig.author.title,
+  description: siteConfig.author.bio,
+  url: `${site}/`,
+  email: siteConfig.author.email,
+  sameAs: Object.values(siteConfig.social),
+  address: { '@type': 'PostalAddress', addressLocality: siteConfig.author.locality, addressCountry: siteConfig.author.country },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Savitribai Phule Pune University' },
+  knowsAbout: data.skills,
+};
 
-// Build social links array from config
-const socialLinks: string[] = Object.values(siteConfig.social).filter(Boolean);
-
-/**
- * Generate JSON-LD structured data based on type
- */
-function generateStructuredData(type: string, data: Record<string, any>) {
-  const baseContext = 'https://schema.org';
-  
+function build() {
   switch (type) {
     case 'WebSite':
       return {
-        '@context': baseContext,
         '@type': 'WebSite',
-        name: data.name || siteConfig.title,
-        description: data.description || siteConfig.description,
-        url: data.url || siteURL,
+        '@id': websiteId,
+        name: siteConfig.title,
+        description: siteConfig.description,
+        url: `${site}/`,
         inLanguage: siteConfig.language,
-        author: {
-          '@type': 'Person',
-          name: siteConfig.author.name,
-          jobTitle: siteConfig.author.title,
-          url: siteURL,
-        },
+        publisher: { '@id': personId },
       };
-
+    case 'Person':
+      return person;
+    case 'ProfilePage':
+      return { '@type': 'ProfilePage', url: Astro.url.href, isPartOf: { '@id': websiteId }, mainEntity: person };
     case 'Project':
       return {
-        '@context': baseContext,
         '@type': 'CreativeWork',
         name: data.title,
-        description: data.description || data.outcomeSummary,
-        author: {
-          '@type': 'Person',
-          name: data.authorName || siteConfig.author.name,
-        },
-        dateCreated: data.year ? `${data.year}-01-01` : undefined,
-        keywords: data.techStack?.join(', '),
-        about: data.problem,
-        result: data.impact,
-      };
-    
-    case 'Article':
-      return {
-        '@context': baseContext,
-        '@type': 'Article',
         headline: data.title,
         description: data.description,
-        author: {
-          '@type': 'Person',
-          name: data.authorName || siteConfig.author.name,
-          url: siteURL,
-        },
-        datePublished: data.publishDate?.toISOString(),
-        dateModified: data.updatedDate?.toISOString() || data.publishDate?.toISOString(),
-        image: data.image || `${siteURL}/og-image.png`,
-        publisher: {
-          '@type': 'Person',
-          name: siteConfig.author.name,
-          url: siteURL,
-        },
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': data.url || Astro.url.href,
-        },
-        keywords: data.tags?.join(', '),
+        abstract: data.result,
+        url: Astro.url.href,
+        keywords: data.tools?.join(', '),
+        about: data.kind,
         inLanguage: siteConfig.language,
+        author: { '@id': personId },
+        isPartOf: { '@id': websiteId },
       };
-    
-    case 'Person':
-      return {
-        '@context': baseContext,
-        '@type': 'Person',
-        name: data.name || siteConfig.author.name,
-        jobTitle: data.jobTitle || siteConfig.author.title,
-        description: data.description || siteConfig.author.bio,
-        url: data.url || siteURL,
-        sameAs: data.socialLinks || socialLinks,
-        email: data.email || siteConfig.author.email,
-        image: data.image,
-        knowsAbout: data.skills || [],
-      };
-
     case 'BreadcrumbList':
       return {
-        '@context': baseContext,
         '@type': 'BreadcrumbList',
-        itemListElement: data.items?.map((item: { name: string; url: string }, index: number) => ({
+        itemListElement: data.items?.map((item: { name: string; url: string }, i: number) => ({
           '@type': 'ListItem',
-          position: index + 1,
+          position: i + 1,
           name: item.name,
-          item: item.url.startsWith('http') ? item.url : `${siteURL}${item.url}`,
+          item: abs(item.url),
         })),
       };
-    
-    default:
-      return null;
+    case 'FAQPage':
+      return {
+        '@type': 'FAQPage',
+        mainEntity: data.items?.map(([q, a]: [string, string]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      };
+    case 'Services':
+      return {
+        '@type': 'ItemList',
+        name: 'What I build',
+        itemListElement: data.items?.map((s: { id: string; title: string; text: string }, i: number) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: { '@type': 'Service', name: s.title, description: s.text, url: `${Astro.url.href}#${s.id}`, provider: { '@id': personId } },
+        })),
+      };
   }
 }
 
-const structuredData = generateStructuredData(type, data);
-
-// Remove undefined values from the structured data
-function cleanObject(obj: any): any {
-  if (obj === null || obj === undefined) return null;
-  if (typeof obj !== 'object') return obj;
-  if (Array.isArray(obj)) return obj.map(cleanObject).filter(item => item !== undefined);
-  
-  const cleaned: any = {};
-  for (const [key, value] of Object.entries(obj)) {
-    if (value !== undefined && value !== null) {
-      cleaned[key] = cleanObject(value);
-    }
-  }
-  return cleaned;
-}
-
-const cleanedData = cleanObject(structuredData);
+// JSON.stringify drops undefined values, and "<" is escaped so the text can never close the script tag.
+const json = JSON.stringify({ '@context': 'https://schema.org', ...build() }).replace(/</g, '\\u003c');
 ---
 
-{cleanedData && (
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(cleanedData, null, 2)} />
-)}
+<script is:inline type="application/ld+json" set:html={json} />

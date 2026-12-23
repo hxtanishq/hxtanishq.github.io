@@ -2,19 +2,23 @@
 /** About: background, roles and tools. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SEO from '../components/SEO.astro';
+import StructuredData from '../components/StructuredData.astro';
 import Cta from '../components/Cta.astro';
 import { about, jobs, education } from '../data/profile';
 import { tools } from '../data/home';
 ---
 <BaseLayout>
-  <SEO slot="head" title="About" description="Tanishq Gupta is an AI automation engineer and developer in Pune, India, working remotely with teams in North America and Europe." type="profile" />
+  <Fragment slot="head">
+    <SEO title="About Tanishq Gupta, AI automation engineer in Pune, India" noSuffix description="Tanishq Gupta is an AI automation engineer and developer in Pune, India, working remotely with teams in North America and Europe." type="profile" />
+    <StructuredData type="ProfilePage" data={{ skills: tools.flatMap(([, list]) => list) }} />
+  </Fragment>
   <div class="w page">
     <div class="page-head">
       <h1>Automation on top, software underneath.</h1>
     </div>
     <div class="sheet narrow prose">
       {about.map((p) => <p>{p}</p>)}
-      <p><a href="/resume/">See my resume</a></p>
+      <p><a href="/services/">See what I build</a>, or <a href="/resume/">read my resume</a>.</p>
     </div>
     <h2 class="sub">Where I've worked</h2>
     <dl class="facts">

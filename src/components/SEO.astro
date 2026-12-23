@@ -1,122 +1,51 @@
 ---
 /**
- * SEO Component
- * 
- * Generates comprehensive meta tags for SEO, Open Graph, and Twitter Cards.
- * Should be placed in the "head" slot of BaseLayout.
- * 
- * Features:
- * - Page title with site name suffix
- * - Meta description
- * - Canonical URL
- * - Open Graph tags for social sharing
- * - Twitter Card tags
- * - Article-specific metadata (publish/update dates)
- * 
- * @component
- * 
- * @example
- * ```astro
- * <BaseLayout>
- *   <SEO 
- *     slot="head"
- *     title="About Me" 
- *     description="Learn more about my background"
- *   />
- *   <div>Content</div>
- * </BaseLayout>
- * ```
+ * Head tags for search engines and link previews: title, description, canonical address,
+ * Open Graph and Twitter cards, and the ownership checks for Google and Bing.
+ * Goes in the "head" slot of BaseLayout.
  */
 import { siteConfig } from '../config';
 
 interface Props {
-  /** Page title (will be suffixed with author name unless noSuffix is true) */
   title: string;
-  
-  /** Page description for meta tags */
+  /** Shown under the title in search results. Aim for 120 to 160 characters. */
   description?: string;
-  
-  /** Skip adding site name suffix to title (useful for homepage) */
+  /** Use the title as given, without adding the site name. */
   noSuffix?: boolean;
-  
-  /** Page type for Open Graph */
   type?: 'website' | 'article' | 'profile';
-  
-  /** Social sharing image URL */
-  image?: string;
-  
-  /** Article publish date (for articles) */
-  publishDate?: Date;
-  
-  /** Article updated date (for articles) */
-  updatedDate?: Date;
-  
-  /** Canonical URL override */
-  canonicalURL?: string;
+  /** Keep this page out of search results. */
+  noindex?: boolean;
 }
 
-const {
-  title,
-  description = siteConfig.description,
-  type = 'website',
-  image,
-  publishDate,
-  updatedDate,
-  canonicalURL,
-  noSuffix = false,
-} = Astro.props;
-
-// Generate full title with site name suffix (unless noSuffix is true)
-const fullTitle = noSuffix ? title : (title ? `${title} | ${siteConfig.author.name}` : siteConfig.title);
-
-// Get the current URL from Astro
-const currentURL = canonicalURL || Astro.url.href;
-
-// Get site URL from config
-const siteURL = siteConfig.url.endsWith('/') ? siteConfig.url : `${siteConfig.url}/`;
-
-// Default image if none provided
-const defaultImage = `${siteURL}og-image.png`;
-const ogImage = image || defaultImage;
-
-// Ensure image is absolute URL
-const absoluteImageURL = ogImage.startsWith('http') ? ogImage : `${siteURL}${ogImage.replace(/^\//, '')}`;
-
+const { title, description = siteConfig.description, type = 'website', noSuffix = false, noindex = false } = Astro.props;
+const fullTitle = noSuffix ? title : `${title} | ${siteConfig.author.name}`;
+const site = siteConfig.url.replace(/\/$/, '');
+const url = Astro.url.href;
+const image = `${site}/og-image.png`;
+const imageAlt = `${siteConfig.author.name}, ${siteConfig.author.title}`;
 ---
 
-<!-- Page Title -->
 <title>{fullTitle}</title>
-
-<!-- Meta Description -->
 <meta name="description" content={description} />
-
-<!-- Canonical URL -->
-<link rel="canonical" href={currentURL} />
-
-<!-- Author -->
+<link rel="canonical" href={url} />
 <meta name="author" content={siteConfig.author.name} />
+{noindex && <meta name="robots" content="noindex" />}
+{siteConfig.verify.google && <meta name="google-site-verification" content={siteConfig.verify.google} />}
+{siteConfig.verify.bing && <meta name="msvalidate.01" content={siteConfig.verify.bing} />}
 
-<!-- Open Graph Tags -->
 <meta property="og:type" content={type} />
-<meta property="og:url" content={currentURL} />
+<meta property="og:url" content={url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={absoluteImageURL} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:site_name" content={siteConfig.title} />
+<meta property="og:locale" content="en_US" />
 
-<!-- Article-specific Open Graph tags -->
-{type === 'article' && publishDate && (
-  <>
-    <meta property="article:published_time" content={publishDate.toISOString()} />
-    {updatedDate && (
-      <meta property="article:modified_time" content={updatedDate.toISOString()} />
-    )}
-  </>
-)}
-
-<!-- Twitter Card Tags -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={currentURL} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={absoluteImageURL} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />

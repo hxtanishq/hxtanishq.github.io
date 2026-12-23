@@ -1,0 +1,50 @@
+---
+/** Services: what I build, how a project runs, and the questions people ask first. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SEO from '../components/SEO.astro';
+import StructuredData from '../components/StructuredData.astro';
+import Cta from '../components/Cta.astro';
+import { services, faq } from '../data/services';
+import { steps } from '../data/home';
+---
+<BaseLayout>
+  <Fragment slot="head">
+    <SEO
+      title="AI automation, AI agents and voice agents"
+      description="What I build: workflow automation in n8n, Make and Zapier, AI agents, voice agents, chatbots, CRM automation, document extraction and websites."
+    />
+    <StructuredData type="Services" data={{ items: services }} />
+    <StructuredData type="FAQPage" data={{ items: faq }} />
+    <StructuredData type="BreadcrumbList" data={{ items: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services/' }] }} />
+  </Fragment>
+  <div class="w page">
+    <div class="page-head">
+      <h1>What I build</h1>
+      <p class="in">Automation for the manual middle of a business: orders, leads, calls and chats. Where I can show the real work, the card links to it.</p>
+    </div>
+    <div class="cards">
+      {services.map((s) => (
+        <section class="card paper" id={s.id}>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          <span class="small">{s.tools.join(', ')}.</span>
+          {s.proof && <a class="more" href={s.proof.href}>{s.proof.text} &rarr;</a>}
+        </section>
+      ))}
+    </div>
+    <h2 class="sub">How a project runs</h2>
+    <dl class="facts">
+      {steps.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+    </dl>
+    <h2 class="sub" id="questions">Common questions</h2>
+    <div class="sheet narrow prose faq">
+      {faq.map(([q, a]) => (
+        <div>
+          <h3>{q}</h3>
+          <p>{a}</p>
+        </div>
+      ))}
+    </div>
+    <Cta />
+  </div>
+</BaseLayout>

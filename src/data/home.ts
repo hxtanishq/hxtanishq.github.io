@@ -116,6 +116,12 @@ export const films: { scene: string; title: string; text: string; href?: string 
     href: '/projects/print-order-automation/',
   },
   {
+    scene: 'site',
+    title: 'A website for a Minnesota attorney',
+    text: 'WordPress with intake forms and Setmore booking, on Nexcess hosting behind Cloudflare. When fake enquiries came in, I used AI agents and Cloudflare tools to block them.',
+    href: '/projects/attorney-website/',
+  },
+  {
     scene: 'chat',
     title: 'A sales assistant on WhatsApp and Telegram',
     text: 'Answers, captures the lead and follows up, for a watch business in Dubai. The chat shown is a sample.',
@@ -149,7 +155,8 @@ export const kb: [string, string][] = [
   ['document documents ocr textract page pages pdf invoice extraction scan', 'He designed a pipeline that processed about 500,000 documents at $0.015 to $0.15 a page, and led the team of 15 that built it.'],
   ['n8n make zapier workato power automate workflow automation automate', 'He automates work in n8n, Make, Zapier, Workato and Power Automate, and writes Python when those tools are not enough.'],
   ['crm hubspot gohighlevel activecampaign airtable lead leads sales trello', 'He has worked with HubSpot, GoHighLevel, ActiveCampaign, Airtable, SmartSuite and Trello.'],
-  ['website wordpress site web landing seo cloudflare hosting', 'He rebuilds websites in WordPress and Next.js, with lead capture that reaches your CRM.'],
+  ['website wordpress attorney lawyer law site web setmore booking nexcess hosting intake', 'He built a WordPress website for a Minnesota attorney, with intake forms, Setmore booking and hosting on Nexcess behind Cloudflare.'],
+  ['spam bots fake security cloudflare turnstile secure protect', "He blocked fake form submissions on an attorney's website using AI agents and Cloudflare tools: a hidden trap field, Cloudflare Turnstile and a rule for links."],
   ['price pricing cost charge rate rates budget much fee expensive', 'It depends on the process. You see the scope and the cost before anything is built.'],
   ['long time weeks days deadline fast start', 'It depends on the process, so the first call is about what your team does by hand. The scope comes before any building.'],
   ['where based location timezone remote country india live', 'He is based in Pune, India, and works remotely with teams in North America and Europe.'],
@@ -167,6 +174,7 @@ export const questions = [
   'How much does it cost?',
   'Where are you based?',
   'What did you do with documents?',
+  'Have you built a website?',
 ];
 
 export const steps: [string, string][] = [

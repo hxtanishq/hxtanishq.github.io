@@ -14,6 +14,8 @@ export const siteConfig = {
     bio: 'I automate the manual middle of a business, and write the Python, API and cloud code underneath when a workflow tool is not enough.',
     email: 'tg101220@gmail.com',
     location: 'Pune, India',
+    locality: 'Pune',
+    country: 'IN',
   },
   social: {
     github: 'https://github.com/hxtanishq',
@@ -22,8 +24,20 @@ export const siteConfig = {
   booking: 'https://calendar.app.google/F2yDXQtHS7CCdgHz9',
   // Web3Forms access key. While empty, the contact form opens the visitor's email app.
   formKey: '',
+  // Search engine ownership checks. Paste the content value of the meta tag each console gives you.
+  verify: {
+    google: '' as string, // Google Search Console, HTML tag method
+    bing: '' as string, // Bing Webmaster Tools, meta tag method
+  },
+  // Visitor counts. Paste the token from Cloudflare Web Analytics (no cookies, so no consent banner).
+  analytics: {
+    cloudflareToken: '' as string,
+  },
+  // IndexNow key. The matching file is public/<key>.txt, and the deploy workflow uses it to tell Bing what changed.
+  indexNowKey: '68310b25922a257b6f842a53293b1973',
   nav: [
     { label: 'Work', href: '/projects/' },
+    { label: 'Services', href: '/services/' },
     { label: 'About', href: '/about/' },
     { label: 'Resume', href: '/resume/' },
     { label: 'Contact', href: '/contact/' },

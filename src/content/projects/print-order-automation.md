@@ -1,6 +1,7 @@
 ---
 title: "Print orders that move themselves"
 summary: "From order to invoice, job ticket, vendor and shipping update without retyping."
+description: "Case study: print order automation in n8n. One order creates its invoice and job ticket, finds its vendor and is tracked to shipping."
 client: "A print company in Toronto"
 kind: "Order automation"
 role: "Led the team that built it"

@@ -7,6 +7,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    // Shown in search results. Falls back to the summary.
+    description: z.string().optional(),
     client: z.string(),
     kind: z.string(),
     role: z.string(),

@@ -14,13 +14,13 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, client, kind, role, tools, status, result } = project.data;
+const { title, summary, description, client, kind, role, tools, status, result } = project.data;
 ---
 <BaseLayout>
   <Fragment slot="head">
-    <SEO title={title} description={summary} type="article" />
-    <StructuredData type="Project" data={{ title, description: summary, techStack: tools, impact: result }} />
-    <StructuredData type="BreadcrumbList" data={{ items: [{ name: 'Work', url: '/projects/' }, { name: title, url: `/projects/${project.id}/` }] }} />
+    <SEO title={title} description={description ?? summary} type="article" />
+    <StructuredData type="Project" data={{ title, description: description ?? summary, tools, kind, result }} />
+    <StructuredData type="BreadcrumbList" data={{ items: [{ name: 'Home', url: '/' }, { name: 'Work', url: '/projects/' }, { name: title, url: `/projects/${project.id}/` }] }} />
   </Fragment>
   <article class="w page">
     <header class="page-head">

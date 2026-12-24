@@ -21,6 +21,7 @@ export const jobs = [
       'Integrated LLMs into client workflows for classification, content generation and routing.',
       'Built the document reading library for an AI platform for tax advisors, keeping tables intact and cutting paid OCR.',
       "Built a Power Automate flow that fills a firm's Word and Excel reports from around 150 files in about 3 minutes.",
+      'Led the rescue and migration of 40 live Make.com workflows for a US property-management company.',
       'Built and launched a WordPress website for an attorney in Minnesota, including intake forms, online booking, hosting and DNS migration, email authentication and spam protection.',
     ],
   },

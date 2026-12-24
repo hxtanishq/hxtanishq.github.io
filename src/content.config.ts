@@ -21,7 +21,7 @@ const projects = defineCollection({
     problem: z.string().optional(),
     fix: z.string().optional(),
     // The moving drawing shown beside the result. One of the scenes in src/scripts/scenes.js.
-    scene: z.enum(['docs', 'print', 'site', 'reader', 'reports', 'chat', 'voice', 'inbox']).optional(),
+    scene: z.enum(['docs', 'print', 'site', 'reader', 'reports', 'runs', 'move', 'chat', 'voice', 'inbox']).optional(),
     order: z.number(),
   }),
 });

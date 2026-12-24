@@ -10,6 +10,17 @@ const on = (x0, y0, x1, y1, k) => { const a = 1 - k, m = (x0 + x1) / 2; return [
 const dot = (g, p, f) => { g.fillStyle = f; g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.fill(); };
 const line = (g, x0, y0, x1, y1, w = 4, c = LN, dash = []) => { g.strokeStyle = c; g.lineWidth = w; g.setLineDash(dash); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.setLineDash([]); };
 const tick = (g, x, y, c = INK, z = 1) => { g.strokeStyle = c; g.lineWidth = 4 * z; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - 8 * z, y); g.lineTo(x - 2 * z, y + 6 * z); g.lineTo(x + 9 * z, y - 7 * z); g.stroke(); g.lineCap = 'butt'; g.lineJoin = 'miter'; };
+const runlist = (g, t) => {
+  g.save(); g.beginPath(); g.rect(20, 28, 304, 296); g.clip();
+  const off = (t * 0.6) % 1;
+  for (let i = 0; i < 7; i++) {
+    const y = 324 - (i + off) * 54;
+    rr(g, 28, y, 284, 44, 12, '#fff');
+    g.fillStyle = BLUE; g.beginPath(); g.arc(54, y + 22, 12, 0, 7); g.fill(); tick(g, 54, y + 22, '#fff', 0.6);
+    tx(g, 'Success', 78, y + 28, INK, 17, 'left'); g.fillStyle = 'rgba(10,16,56,.3)'; g.fillRect(222, y + 19, 70, 6);
+  }
+  g.restore();
+};
 const scenes = {
   docs: (g, t) => {
     const Y = [80, 176, 272], C = ['#fff', SKY, SUN];
@@ -77,6 +88,25 @@ const scenes = {
       if (done) { g.fillStyle = 'rgba(10,16,56,.5)'; g.fillRect(x + 8, y + 10, 26, 3); g.fillRect(x + 8, y + 18, 20, 3); tick(g, x + 21, y + 39, BLUE, 0.7); }
     }
     tx(g, 'Finished reports', 461, 264, SKY, 17);
+  },
+  runs: (g, t) => {
+    // A run history that is all ticks, next to the count of records those runs made.
+    runlist(g, t);
+    rr(g, 350, 52, 184, 104, 16, '#2438d8'); tx(g, 'Runs', 442, 88, SKY, 17); tx(g, '1,328', 442, 132, '#fff', 32);
+    rr(g, 350, 180, 184, 118, 16, SUN); tx(g, 'Records created', 442, 216, INK, 17); tx(g, '0', 442, 272, INK, 44);
+  },
+  move: (g, t) => {
+    // Workflows cross from the old login to the company's account, one at a time.
+    const st = t * 0.8 + 5, moved = Math.min(12, (st | 0) % 15), f = sm(st % 1);
+    tx(g, "Former developer's login", 122, 42, SKY, 15); tx(g, "Company's own account", 438, 42, SUN, 15);
+    rr(g, 24, 56, 196, 238, 18, '#2438d8'); rr(g, 340, 56, 196, 238, 18, '#2438d8');
+    const at = (i, x0) => [x0 + (i % 3) * 56 + 22, 76 + ((i / 3) | 0) * 54 + 20];
+    const chip = (c, done) => { rr(g, c[0] - 22, c[1] - 20, 44, 40, 8, '#fff'); if (done) tick(g, c[0], c[1], BLUE, 0.7); else { g.fillStyle = 'rgba(10,16,56,.5)'; g.fillRect(c[0] - 12, c[1] - 6, 24, 4); g.fillRect(c[0] - 12, c[1] + 3, 16, 4); } };
+    for (let i = 0; i < 12; i++) {
+      const a = at(i, 44), b = at(i, 360);
+      if (i < moved) chip(b, true); else if (i > moved) chip(a, false); else chip(on(a[0], a[1], b[0], b[1], f), f > 0.92);
+    }
+    tx(g, 'One workflow at a time', 280, 328, '#fff', 17);
   },
   chat: (g, t) => {
     const p = (t * 0.7) % 7;
@@ -300,6 +330,83 @@ const acts = {
       g.globalAlpha = 1;
       tx(g, 'The full set of reports', 280, 188, SKY, 21);
       rr(g, 150, 216, 260, 60, 30, SUN); tx(g, 'About 3 minutes', 280, 254, INK, 24);
+    },
+  ],
+  runs: [
+    // The problem: every run reports success, and the records never appear.
+    (g, t, s) => {
+      runlist(g, t);
+      rr(g, 350, 52, 184, 104, 16, '#2438d8'); tx(g, 'Runs', 442, 88, SKY, 17); tx(g, Math.round(1328 * sm(s / 2.2)).toLocaleString('en-US'), 442, 132, '#fff', 32);
+      rr(g, 350, 180, 184, 118, 16, SUN); tx(g, 'Records created', 442, 216, INK, 17); tx(g, '0', 442, 272, INK, 44);
+    },
+    // What was wrong: a filter that can never be true. Runs stop there and still report success.
+    (g, t, s) => {
+      rr(g, 22, 118, 130, 70, 14, SUN); tx(g, 'New', 87, 148, INK, 17); tx(g, 'agreement', 87, 170, INK, 17);
+      line(g, 152, 153, 216, 153); rr(g, 216, 108, 124, 90, 14, '#fff'); tx(g, 'Filter', 278, 146, INK, 19); tx(g, 'never true', 278, 172, BLUE, 15);
+      line(g, 340, 153, 398, 153, 3, LN, [6, 7]);
+      g.strokeStyle = SKY; g.lineWidth = 2.5; g.setLineDash([7, 6]);
+      [72, 164].forEach((y) => { g.beginPath(); g.roundRect(398, y, 138, 62, 12); g.stroke(); });
+      g.setLineDash([]); tx(g, 'Property', 467, 109, SKY, 17); tx(g, 'Owner', 467, 201, SKY, 17); tx(g, 'Never ran', 467, 258, SUN, 17);
+      for (let k = 0; k < 3; k++) { const u = (t * 0.4 + k / 3) % 1; g.globalAlpha = cl(u * 6) * cl((1 - u) * 5); dot(g, [152 + u * 60, 153], INK); }
+      g.globalAlpha = sm(s * 1.2 - 0.6); line(g, 278, 198, 278, 250);
+      rr(g, 180, 250, 196, 50, 25, '#fff'); g.fillStyle = BLUE; g.beginPath(); g.arc(210, 275, 13, 0, 7); g.fill(); tick(g, 210, 275, '#fff', 0.62);
+      tx(g, 'Reports success', 232, 281, INK, 16, 'left'); g.globalAlpha = 1;
+    },
+    // What I did: property first, then owner, IDs saved, and a named error if a step cannot finish.
+    (g, t, s) => {
+      const p = s > 90 ? 4 : ((t * 0.2) % 1) * 5.2, X = [22, 157, 292, 427];
+      ['Agreement', '1 Property', '2 Owner', 'IDs saved'].forEach((n, i) => {
+        const lit = i === 0 || p >= i;
+        if (i) line(g, X[i] - 23, 126, X[i], 126);
+        rr(g, X[i], 92, 112, 68, 14, i === 0 ? SUN : lit ? '#fff' : '#2438d8'); tx(g, n, X[i] + 56, 132, i === 0 || lit ? INK : '#fff', 16);
+        if (i && p > i - 1 && p < i) dot(g, [X[i] - 23 + (p - i + 1) * 23, 126], SUN);
+      });
+      line(g, 213, 160, 213, 222, 3, LN, [6, 7]);
+      rr(g, 58, 222, 310, 54, 27, '#2438d8'); tx(g, 'Nothing created? It says so.', 213, 255, '#fff', 17);
+    },
+    // The result: both paths tested, and live.
+    (g, t, s) => {
+      tx(g, 'Both test paths passed', 280, 62, SKY, 20);
+      ['New owner', 'Existing owner'].forEach((n, i) => {
+        const y = 86 + i * 66; g.globalAlpha = sm(s * 1.6 - i * 0.6);
+        rr(g, 110, y, 340, 52, 14, '#fff'); g.fillStyle = BLUE; g.beginPath(); g.arc(142, y + 26, 14, 0, 7); g.fill(); tick(g, 142, y + 26, '#fff', 0.7);
+        tx(g, n, 172, y + 33, INK, 18, 'left');
+      });
+      g.globalAlpha = sm(s * 1.6 - 1.4); rr(g, 130, 240, 300, 58, 29, SUN); tx(g, 'Live since November 2026', 280, 276, INK, 19); g.globalAlpha = 1;
+    },
+  ],
+  move: [
+    // The problem: the allowance is used up, the platform is paused, and the business waits.
+    (g, t, s) => {
+      const k = sm(s / 1.6), off = sm(s * 1.2 - 2);
+      rr(g, 50, 56, 460, 104, 18, '#fff'); tx(g, 'Monthly allowance', 76, 92, INK, 17, 'left');
+      rr(g, 76, 110, 300, 20, 10, '#e6ecff'); rr(g, 76, 110, Math.max(20, 300 * k), 20, 10, BLUE);
+      g.globalAlpha = off; rr(g, 398, 98, 92, 44, 22, SUN); tx(g, 'Paused', 444, 126, INK, 17);
+      ['Leasing', 'Renewals', 'Move-ins', 'Move-outs'].forEach((n, i) => { g.globalAlpha = 1 - off * 0.55; rr(g, 50 + i * 117, 192, 109, 54, 12, '#2438d8'); tx(g, n, 104 + i * 117, 225, '#fff', 16); });
+      g.globalAlpha = off; tx(g, 'All of it waiting', 280, 296, SUN, 19); g.globalAlpha = 1;
+    },
+    // What was wrong: one workflow burning operations, and every workflow hanging on one personal login.
+    (g, t, s) => {
+      const a = t * 2.4;
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(124, 142, 52, 0, 7); g.fill();
+      line(g, 124, 142, 124 + Math.sin(a) * 36, 142 - Math.cos(a) * 36, 5, INK); line(g, 124, 142, 124 + Math.sin(a / 12) * 24, 142 - Math.cos(a / 12) * 24, 5, BLUE);
+      tx(g, 'Checks every 15 minutes', 124, 228, '#fff', 15); tx(g, '670 operations a day', 124, 254, SUN, 17);
+      rr(g, 322, 44, 212, 54, 14, SUN); tx(g, 'One personal login', 428, 77, INK, 17);
+      for (let i = 0; i < 8; i++) {
+        const x = 330 + (i % 4) * 52, y = 150 + ((i / 4) | 0) * 56; g.globalAlpha = sm(s * 2 - i * 0.14);
+        line(g, 428, 98, x + 21, y, 2, LN); rr(g, x, y, 42, 40, 8, '#fff'); g.fillStyle = 'rgba(10,16,56,.5)'; g.fillRect(x + 9, y + 13, 24, 4); g.fillRect(x + 9, y + 22, 16, 4);
+      }
+      g.globalAlpha = 1; tx(g, 'Every workflow hangs on it', 428, 296, SKY, 16);
+    },
+    // What I did: move them across one at a time.
+    (g, t) => scenes.move(g, t),
+    // The result: on the company's own account, checked.
+    (g, t, s) => {
+      [['40', 'workflows on the', 'company account'], ['37 of 37', 'new triggers', 'verified'], ['670 to 1', 'operations a day', 'on one workflow']].forEach(([n, a, b], i) => {
+        const x = 22 + i * 176; g.globalAlpha = sm(s * 1.8 - i * 0.5);
+        rr(g, x, 70, 164, 148, 16, i ? '#fff' : SUN); tx(g, n, x + 82, 128, INK, 28); tx(g, a, x + 82, 164, INK, 14); tx(g, b, x + 82, 184, INK, 14);
+      });
+      g.globalAlpha = sm(s * 1.8 - 1.6); tx(g, 'Each one moved after a real run', 280, 276, SKY, 18); g.globalAlpha = 1;
     },
   ],
 };

@@ -13,7 +13,7 @@ post: "AI Engineer"
 problem: "After each analysis, a firm's analysts built a set of client reports by hand from around 150 files. They called it an hours-long process."
 fix: "I built one flow that reads the files, repairs the broken ones, fills the firm's own Word and Excel templates, and marks any gap for an analyst."
 scene: "reports"
-order: 5
+order: 7
 ---
 
 ## The problem

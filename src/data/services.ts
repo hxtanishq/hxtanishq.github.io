@@ -55,6 +55,7 @@ export const services: { id: string; title: string; text: string; tools: string[
     title: 'Custom software',
     text: 'When a process needs its own system, I write it in Python, JavaScript and SQL, build with FastAPI, Next.js and React, and run it on AWS.',
     tools: ['Python', 'JavaScript', 'SQL', 'FastAPI', 'Next.js', 'React', 'AWS'],
+    proof: { text: 'Case study: reading tax documents without losing text', href: '/projects/tax-document-reader/' },
   },
 ];
 

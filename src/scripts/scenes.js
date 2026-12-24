@@ -49,6 +49,35 @@ const scenes = {
     const n = ((t * 0.5) | 0) % 9;
     for (let i = 0; i < 9; i++) rr(g, 436 + (i % 3) * 31, 134 + ((i / 3) | 0) * 27, 24, 20, 4, i <= n ? BLUE : SKY);
   },
+  reader: (g, t) => {
+    // Loose numbers go in. The reader puts each one back in its place in the table.
+    line(g, -10, 176, 214, 176);
+    for (let k = 0; k < 6; k++) {
+      const x = ((t * 0.14 + k / 6) % 1) * 240 - 20;
+      g.globalAlpha = cl((206 - x) / 26); rr(g, x - 17, 162, 34, 28, 6, '#fff'); g.fillStyle = 'rgba(10,16,56,.55)'; g.fillRect(x - 9, 174, 18, 4);
+    }
+    g.globalAlpha = 1;
+    rr(g, 196, 132, 124, 88, 16, SUN); tx(g, 'One reader', 258, 182, INK);
+    rr(g, 352, 70, 176, 212, 14, '#fff'); rr(g, 352, 70, 176, 34, [14, 14, 0, 0], SKY); tx(g, 'Table', 440, 93, INK, 16);
+    const n = ((t * 1.6) | 0) % 17;
+    for (let i = 0; i < 12; i++) rr(g, 364 + (i % 3) * 52, 114 + ((i / 3) | 0) * 40, 46, 32, 5, i < n ? BLUE : '#e6ecff');
+  },
+  reports: (g, t) => {
+    // Loose files go in on the left. One flow turns them into a finished set of reports.
+    for (let k = 0; k < 8; k++) {
+      const x = ((t * 0.16 + k / 8) % 1) * 250 - 20;
+      g.globalAlpha = cl((224 - x) / 28); page(g, x, 100 + ((k * 5) % 7) * 26, k % 3 ? '#fff' : SKY);
+    }
+    g.globalAlpha = 1;
+    rr(g, 208, 126, 132, 100, 16, SUN); tx(g, 'One flow', 274, 182, INK);
+    const n = ((t * 0.9) | 0) % 9;
+    for (let i = 0; i < 6; i++) {
+      const x = 386 + (i % 3) * 54, y = 92 + ((i / 3) | 0) * 80, done = i < n;
+      rr(g, x, y, 42, 56, 6, done ? '#fff' : '#2438d8');
+      if (done) { g.fillStyle = 'rgba(10,16,56,.5)'; g.fillRect(x + 8, y + 10, 26, 3); g.fillRect(x + 8, y + 18, 20, 3); tick(g, x + 21, y + 39, BLUE, 0.7); }
+    }
+    tx(g, 'Finished reports', 461, 264, SKY, 17);
+  },
   chat: (g, t) => {
     const p = (t * 0.7) % 7;
     [['Is the steel one in stock?', 0], ['Yes, two left. Want photos?', 1], ['Please. Can you hold one?', 0], ['Held. Who should I call?', 1]].forEach(([s, me], i) => {
@@ -195,6 +224,82 @@ const acts = {
       const m = s > 90 ? 9 : ((t * 0.55) | 0) % 14;
       for (let i = 0; i < 12; i++) rr(g, 312 + (i % 4) * 50, 86 + ((i / 4) | 0) * 50, 40, 38, 6, i < m ? BLUE : SKY);
       rr(g, 140, 272, 280, 50, 25, SUN); tx(g, 'Live since October 2026', 280, 304, INK, 20);
+    },
+  ],
+  reader: [
+    // The problem: the answer was wrong, and it looked like the model's fault.
+    (g, t, s) => {
+      rr(g, 34, 96, 112, 156, 10, '#fff'); g.fillStyle = 'rgba(10,16,56,.5)';
+      for (let m = 0; m < 6; m++) g.fillRect(48, 114 + m * 22, 56 + ((m * 13) % 30), 5);
+      line(g, 146, 174, 208, 174); rr(g, 208, 134, 124, 80, 16, SKY); tx(g, 'AI model', 270, 181, INK); line(g, 332, 174, 390, 174);
+      const a = sm(s * 1.4 - 0.5), b = s < 3 ? Math.sin(t * 9) * 3 * a : 0;
+      g.globalAlpha = a; rr(g, 390 + b, 122, 142, 104, 18, '#fff'); tx(g, 'Answer', 461 + b, 160, INK, 19);
+      rr(g, 441 + b, 174, 40, 36, 18, SUN); g.strokeStyle = INK; g.lineWidth = 4; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(453 + b, 184); g.lineTo(469 + b, 200); g.moveTo(469 + b, 184); g.lineTo(453 + b, 200); g.stroke(); g.lineCap = 'butt';
+      tx(g, 'Wrong figure', 461, 262, SUN, 18); g.globalAlpha = 1;
+    },
+    // What was wrong: the table reached the model as one flat run of numbers.
+    (g, t, s) => {
+      rr(g, 40, 44, 176, 152, 14, '#fff'); rr(g, 40, 44, 176, 34, [14, 14, 0, 0], SKY); tx(g, 'Table', 128, 67, INK, 16);
+      tx(g, 'Which rate goes', 392, 106, '#fff', 20); tx(g, 'with which threshold?', 392, 136, '#fff', 20);
+      tx(g, 'What the model got', 40, 250, SUN, 18, 'left');
+      for (let i = 0; i < 9; i++) {
+        const gx = 52 + (i % 3) * 52, gy = 88 + ((i / 3) | 0) * 34, k = sm(s * 0.9 - 0.5 - i * 0.1);
+        rr(g, gx, gy, 46, 26, 5, '#e6ecff'); rr(g, gx + (40 + i * 54 - gx) * k, gy + (268 - gy) * k, 46, 26, 5, BLUE);
+      }
+    },
+    // What I did: one reader rebuilds the table, and most pages skip paid reading.
+    (g, t) => { scenes.reader(g, t); rr(g, 22, 292, 300, 40, 20, '#fff'); tx(g, '9 in 10 pages skip paid reading', 172, 318, INK, 17); },
+    // The result: the same document, read again.
+    (g, t, s) => {
+      const k = sm(s / 1.6);
+      tx(g, 'Text read from the same document', 280, 66, SKY, 19);
+      tx(g, 'Before', 56, 126, '#fff', 18, 'left'); rr(g, 146, 104, 190, 32, 8, '#fff');
+      tx(g, 'After', 56, 186, '#fff', 18, 'left'); rr(g, 146, 164, 190 + 152 * k, 32, 8, SUN);
+      rr(g, 140, 234, 280, 58, 29, '#fff'); tx(g, 'About 80% more text', 280, 271, INK, 22);
+    },
+  ],
+  reports: [
+    // The problem: a pile of files after every analysis, and reports built from them by hand.
+    (g, t, s) => {
+      for (let k = 0; k < 36; k++) {
+        const a = sm(s * 1.8 - k * 0.05);
+        if (!a) continue;
+        g.save(); g.globalAlpha = a; g.translate(44 + ((k * 73) % 300), 60 + ((k * 131) % 230)); g.rotate((((k * 37) % 9) - 4) * 0.07 + Math.sin(t * 1.2 + k) * 0.03);
+        page(g, 0, 0, k % 4 === 1 ? SKY : k % 7 === 3 ? SUN : '#fff'); g.restore();
+      }
+      rr(g, 372, 100, 164, 62, 14, '#fff'); tx(g, 'About 150 files', 454, 138, INK, 19);
+      rr(g, 372, 180, 164, 62, 14, SUN); tx(g, 'Hours by hand', 454, 218, INK, 19);
+    },
+    // What was wrong: many layouts, with duplicates and broken files among them.
+    (g, t, s) => {
+      for (let i = 0; i < 9; i++) {
+        const x = 64 + (i % 3) * 96, y = 62 + ((i / 3) | 0) * 92, a = sm(s * 2 - i * 0.12);
+        g.globalAlpha = a;
+        if (i === 2 || i === 6) rr(g, x + 9, y - 9, 64, 72, 8, SKY);
+        rr(g, x, y, 64, 72, 8, '#fff'); g.fillStyle = 'rgba(10,16,56,.55)';
+        for (let m = 0; m < 4; m++) {
+          const w = 14 + ((i * 7 + m * 11) % 30), yy = y + 12 + m * 14, kind = (i + m) % 3;
+          if (kind === 0) g.fillRect(x + 10, yy, w, 4); else if (kind === 1) { g.fillRect(x + 10, yy, 18, 4); g.fillRect(x + 34, yy, 18, 4); } else g.fillRect(x + 10 + m * 4, yy, w, 4);
+        }
+        if (i === 4) { g.globalAlpha = a * (0.65 + 0.35 * Math.abs(Math.sin(t * 3))); rr(g, x + 42, y - 14, 34, 34, 17, SUN); tx(g, '!', x + 59, y + 12, INK, 24); }
+      }
+      g.globalAlpha = 1;
+      tx(g, 'Many layouts', 452, 140, '#fff', 26); tx(g, 'duplicates', 452, 180, SKY, 19); tx(g, 'broken files', 452, 210, SUN, 19);
+    },
+    // What I built: one flow from loose files to finished reports.
+    (g, t) => scenes.reports(g, t),
+    // The result: the full set, in about three minutes.
+    (g, t, s) => {
+      for (let i = 0; i < 6; i++) {
+        const x = 62 + i * 76, k = sm(s * 2.2 - i * 0.28), y = 62 + (1 - k) * 30;
+        g.globalAlpha = k; rr(g, x, y, 58, 78, 8, i ? '#fff' : SUN);
+        g.fillStyle = 'rgba(10,16,56,.5)'; g.fillRect(x + 10, y + 14, 38, 4); g.fillRect(x + 10, y + 26, 28, 4); g.fillRect(x + 10, y + 38, 34, 4);
+        tick(g, x + 29, y + 60, BLUE, 0.8);
+      }
+      g.globalAlpha = 1;
+      tx(g, 'The full set of reports', 280, 188, SKY, 21);
+      rr(g, 150, 216, 260, 60, 30, SUN); tx(g, 'About 3 minutes', 280, 254, INK, 24);
     },
   ],
 };

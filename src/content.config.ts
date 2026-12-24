@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// One Markdown file per case study. Only stories cleared for publishing live in this repository.
+// One Markdown file per case study. Client names are left out of every story.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
@@ -21,7 +21,7 @@ const projects = defineCollection({
     problem: z.string().optional(),
     fix: z.string().optional(),
     // The moving drawing shown beside the result. One of the scenes in src/scripts/scenes.js.
-    scene: z.enum(['docs', 'print', 'site', 'chat', 'voice', 'inbox']).optional(),
+    scene: z.enum(['docs', 'print', 'site', 'reader', 'reports', 'chat', 'voice', 'inbox']).optional(),
     order: z.number(),
   }),
 });

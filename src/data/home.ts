@@ -144,6 +144,8 @@ export const kb: [string, string][] = [
   ['chatbot chat bot chatwoot whatsapp telegram support social media inbox', 'I have built chatbots and social media automation on Chatwoot, and a WhatsApp and Telegram sales assistant for a watch business in Dubai.'],
   ['agents crewai mcp team workforce claude chatgpt codex vertex antigravity gemini llm model ai', 'I work with AI agents and agent teams, using CrewAI, MCP and models such as Claude and ChatGPT. I also use Codex, Antigravity and Vertex AI.'],
   ['document documents ocr textract page pages pdf invoice extraction scan', 'I designed a pipeline that processed about 500,000 documents at $0.015 to $0.15 a page, and led the team of 15 that built it.'],
+  ['report reports reporting word excel sharepoint office template templates', "I built a Power Automate flow that fills a firm's Word and Excel report templates from around 150 files in about three minutes."],
+  ['tax table tables reader library lambda fastapi rag answers wrong accuracy', 'On an AI platform for tax advisors, I built the shared library that reads documents. Tables keep their structure, and only unreadable pages go to paid recognition.'],
   ['n8n make zapier workato power automate workflow automation automate', 'I automate work in n8n, Make, Zapier, Workato and Power Automate, and write Python when those tools are not enough.'],
   ['crm hubspot gohighlevel activecampaign airtable lead leads sales trello', 'I have worked with HubSpot, GoHighLevel, ActiveCampaign, Airtable, SmartSuite and Trello.'],
   ['website wordpress attorney lawyer law site web setmore booking nexcess hosting intake', 'I built a WordPress website for a Minnesota attorney, with intake forms, Setmore booking and hosting on Nexcess behind Cloudflare.'],
